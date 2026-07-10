@@ -36,20 +36,22 @@ GitHub 仓库 -> 每日 GitHub Actions 更新 -> Vercel 自动重新部署
 
 ## 配置首页需求助手
 
-OpenAI Key 只能放在 Vercel 后台，不能写进 `app.js` 或 `.env` 后提交到 GitHub。
+默认使用价格更低的 DeepSeek `deepseek-v4-flash`。密钥只能放在 Vercel 后台，不能写进 `app.js` 或 `.env` 后提交到 GitHub。
 
-1. 打开 OpenAI API Key 页面：`https://platform.openai.com/api-keys`。
-2. 创建一个 API Key，并妥善保存。ChatGPT 订阅和 OpenAI API 账单是两套系统，API 调用会按用量计费。
+1. 打开 DeepSeek 充值页面：`https://platform.deepseek.com/top_up`，按实际需要充值。
+2. 打开 API Key 页面：`https://platform.deepseek.com/api_keys`，创建并保存一个 Key。
 3. 打开 Vercel 项目，点击顶部 `Settings`。
 4. 左侧点击 `Environment Variables`。
-5. `Key` 填 `OPENAI_API_KEY`，`Value` 填刚才的 Key，环境勾选 `Production`、`Preview`、`Development`，点击 `Save`。
-6. 可选：再添加 `OPENAI_MODEL`，值填 `gpt-5.4-mini`。不添加时程序也会固定使用 `gpt-5.4-mini`。
-7. 回到顶部 `Deployments`，打开最新一次部署右侧的三点菜单，点击 `Redeploy`。
-8. 打开网站，在需求框输入一段具体需求。看到“需求路线已经整理好”以及站内或 GitHub 项目卡片，说明接口配置成功。
+5. 添加 `AI_PROVIDER`，值填 `deepseek`。
+6. 添加 `DEEPSEEK_API_KEY`，值填刚才创建的 DeepSeek Key。
+7. 添加 `DEEPSEEK_MODEL`，值填 `deepseek-v4-flash`。
+8. 三个变量的环境都勾选 `Production`、`Preview`、`Development`，点击 `Save`。
+9. 回到顶部 `Deployments`，打开最新一次部署右侧的三点菜单，点击 `Redeploy`。
+10. 打开网站，在需求框输入一段具体需求。看到“需求路线已经整理好”以及站内或 GitHub 项目卡片，说明接口配置成功。
 
-建议在 OpenAI 平台给这个项目设置较低的月度预算和用量提醒。接口内置了基础限频：同一 IP 十分钟最多请求 6 次；无服务器实例重启后计数会重置，因此它只能挡住普通连续点击，不能代替专业防刷服务。
+接口内置了基础限频：同一 IP 十分钟最多请求 6 次；无服务器实例重启后计数会重置，因此它只能挡住普通连续点击，不能代替专业防刷服务。
 
-如果提示“网站维护者还没有配置 OPENAI_API_KEY”，说明变量没有保存到当前部署环境，回到第 3 步检查并重新部署。
+如果以后需要切回 OpenAI，把 `AI_PROVIDER` 改为 `openai`，再配置 `OPENAI_API_KEY` 和可选的 `OPENAI_MODEL`。OpenAI 调用代码仍然保留。
 
 ## 开启每天午夜自动更新
 
@@ -58,7 +60,7 @@ OpenAI Key 只能放在 Vercel 后台，不能写进 `app.js` 或 `.env` 后提�
 1. 打开 GitHub 仓库首页，点击上方 `Settings`。
 2. 左侧点击 `Secrets and variables`，再点 `Actions`。
 3. 点击 `New repository secret`。
-4. `Name` 填 `OPENAI_API_KEY`，`Secret` 填 OpenAI API Key，点击 `Add secret`。
+4. `Name` 填 `DEEPSEEK_API_KEY`，`Secret` 填 DeepSeek API Key，点击 `Add secret`。
 5. 回到仓库，点击顶部 `Actions`。
 6. 左侧选择 `每日更新热门项目`，点击右侧 `Run workflow`，再点绿色 `Run workflow` 做第一次手动测试。
 7. 等待任务出现绿色对勾。回到仓库查看 `data/auto-projects.js`，看到新项目和更新时间，说明自动更新成功。
@@ -90,13 +92,13 @@ GitHub Actions 自带的 `${{ github.token }}` 会读取公开仓库并提交更
 - 安装依赖、运行配置、安装文档是否变化。
 - 默认分支是否累计了大量新提交。
 
-第一次检查只建立基线，不会把所有文章重写一遍。后续发现新 Release、安装配置变化、明显的文档变化或大量新提交时，才会调用 `gpt-5.4-mini` 更新介绍、实际使用案例和部署步骤。普通拼写修正、小提交不会触发正文重写。
+第一次检查只建立基线，不会把所有文章重写一遍。后续发现新 Release、安装配置变化、明显的文档变化或大量新提交时，才会调用 `deepseek-v4-flash` 更新介绍、实际使用案例和部署步骤。普通拼写修正、小提交不会触发正文重写。
 
 原仓库如果归档或停止公开，网站不会删除历史文章，而是在详情页显示维护状态。检查状态保存在 `data/project-update-state.json`，正文覆盖保存在 `data/project-updates.js`。
 
 ## 手动测试自动脚本
 
-只检查候选、不调用 OpenAI、不写文件：
+只检查候选、不调用 AI、不写文件：
 
 ```powershell
 python scripts/update_hot_projects.py --dry-run

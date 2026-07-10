@@ -682,7 +682,7 @@ function renderNeedResult(result, localOnly = false) {
     ${result.firstAction ? `<div class="first-action"><strong>现在先做这一步</strong><p>${escapeHtml(result.firstAction)}</p></div>` : ""}
     <div class="recommendation-grid">${matchedHtml}${externalHtml}${noMatch}</div>
     ${cautions.length ? `<div class="result-cautions"><strong>开始前留意</strong><ul>${cautions.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>` : ""}
-    ${localOnly ? `<p class="local-mode-note">当前是本地预览，无法调用线上 AI 和 GitHub 检索。部署到 Vercel 并配置 API Key 后，这里会继续查找本站尚未收录的仓库。</p>` : ""}
+    ${localOnly ? `<p class="local-mode-note">当前是本地预览，无法调用线上 AI 和 GitHub 检索。部署到 Vercel 并配置 AI 服务密钥后，这里会继续查找本站尚未收录的仓库。</p>` : ""}
   `;
 }
 

@@ -11,7 +11,13 @@ import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from update_hot_projects import generate_project, get_readme, github_json, load_auto_projects
+from update_hot_projects import (
+    generate_project,
+    get_readme,
+    github_json,
+    load_auto_projects,
+    resolve_ai_provider,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,7 +157,7 @@ def main() -> int:
     args = parser.parse_args()
 
     github_token = os.environ.get("GITHUB_TOKEN", "")
-    openai_key = os.environ.get("OPENAI_API_KEY", "")
+    provider, ai_key, model = resolve_ai_provider()
     if not github_token:
         print("提示：未提供 GITHUB_TOKEN，将使用 GitHub 公共低频额度。")
 
@@ -189,10 +195,12 @@ def main() -> int:
         if significant and not metadata.get("archived") and not metadata.get("disabled"):
             important_count += 1
             if not args.dry_run:
-                if not openai_key:
-                    raise RuntimeError(f"{repo} 有重要更新，但缺少 OPENAI_API_KEY。")
+                if not ai_key:
+                    expected_key = "DEEPSEEK_API_KEY" if provider == "deepseek" else "OPENAI_API_KEY"
+                    raise RuntimeError(f"{repo} 有重要更新，但缺少 {expected_key}。")
                 readme = get_readme(repo, github_token)
-                generated = generate_project(metadata, readme, openai_key)
+                print(f"使用 {provider} / {model} 同步 {repo}。")
+                generated = generate_project(metadata, readme, ai_key, provider)
                 base_update.update(content_override(generated))
                 base_update["lastImportantUpdate"] = current["checkedAt"]
                 base_update["updateReason"] = reason
