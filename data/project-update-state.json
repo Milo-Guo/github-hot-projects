@@ -1,0 +1,56 @@
+{
+  "obra/superpowers": {
+    "defaultBranch": "main",
+    "defaultBranchSha": "d884ae04edebef577e82ff7c4e143debd0bbec99",
+    "readmeSha": "48e3f1985dbcd5c1ea6a8237bff28ba63931f767",
+    "latestReleaseTag": "v6.1.1",
+    "latestReleasePublishedAt": "2026-07-02T21:58:30Z",
+    "pushedAt": "2026-07-06T21:53:36Z",
+    "checkedAt": "2026-07-10T14:47:24+09:00"
+  },
+  "anthropics/claude-code": {
+    "defaultBranch": "main",
+    "defaultBranchSha": "15a21e1b4e240e2da6a4953d5f148a806c9c9bb2",
+    "readmeSha": "80aa75edf74a5f9e1269811b4e8b5852be91e66e",
+    "latestReleaseTag": "v2.1.206",
+    "latestReleasePublishedAt": "2026-07-10T01:45:26Z",
+    "pushedAt": "2026-07-10T01:45:25Z",
+    "checkedAt": "2026-07-10T14:47:25+09:00"
+  },
+  "supabase/supabase": {
+    "defaultBranch": "master",
+    "defaultBranchSha": "75bb899f011f440130c9e3ac0082a3e0cd8b4113",
+    "readmeSha": "08120545543e01d9154029507edc16202b8d45bf",
+    "latestReleaseTag": "v1.26.07",
+    "latestReleasePublishedAt": "2026-07-09T21:13:24Z",
+    "pushedAt": "2026-07-10T04:15:10Z",
+    "checkedAt": "2026-07-10T14:47:26+09:00"
+  },
+  "pytorch/pytorch": {
+    "defaultBranch": "main",
+    "defaultBranchSha": "3bda74318624581502db16e6439c36effdb16481",
+    "readmeSha": "2db3bab44737f1b489c2309ee1537e8a99cf368b",
+    "latestReleaseTag": "v2.13.0",
+    "latestReleasePublishedAt": "2026-07-08T17:39:58Z",
+    "pushedAt": "2026-07-10T05:35:14Z",
+    "checkedAt": "2026-07-10T14:47:27+09:00"
+  },
+  "juliusbrussee/caveman": {
+    "defaultBranch": "main",
+    "defaultBranchSha": "0d95a81d35a9f2d123a5e9430d1cfc43d55f1bb0",
+    "readmeSha": "a8f7cf21b8a7a63cf29fafda1e6e6a8e0f22ebb3",
+    "latestReleaseTag": "v1.9.1",
+    "latestReleasePublishedAt": "2026-07-03T11:10:43Z",
+    "pushedAt": "2026-07-03T11:10:42Z",
+    "checkedAt": "2026-07-10T14:47:28+09:00"
+  },
+  "chromedevtools/chrome-devtools-mcp": {
+    "defaultBranch": "main",
+    "defaultBranchSha": "8a4ddb32565b0e4af130e3e9b801269afff0af54",
+    "readmeSha": "a8b18a8542da1d4a083827c7f0f1075e1c820290",
+    "latestReleaseTag": "chrome-devtools-mcp-v1.5.0",
+    "latestReleasePublishedAt": "2026-07-03T11:18:49Z",
+    "pushedAt": "2026-07-09T15:23:25Z",
+    "checkedAt": "2026-07-10T14:47:29+09:00"
+  }
+}
