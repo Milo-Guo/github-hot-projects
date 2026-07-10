@@ -1,12 +1,86 @@
 // 此文件由 GitHub Actions 自动维护。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-11 00:20 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-11 01:49 JST";
 window.AUTO_PROJECTS = [
+  {
+    "id": "auto-dietrichgebert-ponytail",
+    "name": "Ponytail",
+    "repo": "DietrichGebert/ponytail",
+    "repoUrl": "https://github.com/DietrichGebert/ponytail",
+    "stars": 79950,
+    "language": "JavaScript",
+    "difficulty": "Easy",
+    "time": "5 minutes",
+    "audience": "Developers who use AI coding assistants and want them to produce simpler, more efficient code without sacrificing safety.",
+    "needs": "Node.js installed and on your PATH (for Claude Code and Codex plugins; for other agents, just copy a rules file). A supported AI coding agent (Claude Code, Codex, Copilot CLI, Cursor, Windsurf, Cline, Aider, etc.).",
+    "tagline": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "summary": "Ponytail is a plugin that installs a decision ladder into AI coding agents (like Claude Code, Codex, Copilot CLI, and many others). Before writing any code, the agent checks: does this feature need to exist? Does the codebase already have it? Does the standard library or the browser provide it natively? Can it be done in one line? Only if all answers are no does it write the minimum code that works. The result is about 54% less code on average, 20% cheaper API costs, 27% faster execution, and 100% safety (no dropped validation, error handling, security, or accessibility).",
+    "whatItDoes": [
+      "Installs a decision ladder into your AI agent that makes it check five rungs before writing code: does it need to exist, is it already in the codebase, does the standard library do it, is it a native platform feature, can it be one line, and only then write the minimum.",
+      "Reduces generated code by about 54% on average (up to 94% on over-engineered tasks) compared to the same agent without the skill.",
+      "Lowers API token usage by about 22%, cost by about 20%, and execution time by about 27%.",
+      "Maintains 100% safety: never cuts validation, error handling, security checks, or accessibility.",
+      "Works with over 20 different AI coding agents via plugins, rules files, or AGENTS.md.",
+      "Provides commands like /ponytail-review to audit a diff for over-engineering and /ponytail-audit to scan the whole repo."
+    ],
+    "ceiling": [
+      "The code reduction is biggest on tasks where the agent would normally over-build (e.g., a date picker goes from 404 lines to 23 by using native <input type='date'>) and near zero on code that is already minimal.",
+      "The ladder runs after the agent understands the problem, not instead of it: it still reads the codebase and traces real flows before deciding what to write.",
+      "Lower cost and latency are side effects on models that follow the ladder; a terse reasoning model that spends thinking tokens deliberating the rungs can go the other way (on GPT-5.5 it does).",
+      "The rule is 'write only what the task needs, and never cut validation, error handling, security, or accessibility' – the code ends up small because it is necessary, not golfed."
+    ],
+    "useCases": [
+      "Install the plugin in Claude Code with two /plugin commands, then every session automatically applies the ladder.",
+      "Install in Codex with two codex plugin commands, then review and trust its lifecycle hooks in the /hooks menu.",
+      "Install in GitHub Copilot CLI with copilot plugin commands, then use slash commands like /ponytail:ponytail ultra to set intensity.",
+      "For Cursor, Windsurf, or Cline, copy the matching rules file from this repo into your project's rules folder (e.g., .cursor/rules/ponytail.md).",
+      "For Aider, Kiro, Zed, or CodeWhale, copy AGENTS.md from this repo into your project root.",
+      "Use commands like /ponytail-review to review the current diff for over-engineering and get a delete-list of unnecessary code."
+    ],
+    "dailyExamples": [
+      "A startup CTO asks Claude Code to add a date picker to the React frontend. Without Ponytail, the agent installs flatpickr, writes a wrapper component, adds a stylesheet, and starts a discussion about timezones. With Ponytail, the agent writes <input type='date'> and moves on. The CTO saves hours of review and bundle size.",
+      "A senior engineer uses Codex to refactor a legacy API endpoint. The agent starts to extract a factory pattern. Ponytail's ladder kicks in: 'Does this need to exist? No, the current code works and the refactor adds no value.' The agent skips it. The engineer avoids a pointless 200-line change.",
+      "A freelance developer uses Copilot CLI to generate a color picker component. Without Ponytail, the agent produces 287 lines of custom JavaScript. With Ponytail, it writes <input type='color'> (23 lines). The developer ships faster and the page loads quicker.",
+      "A teacher asks Cursor to add a simple counter to a student's HTML page. The agent starts to import React. Ponytail's ladder checks: 'Stdlib does it? No. Native platform feature? Yes, the browser has a built-in way.' The agent writes a plain JavaScript onclick handler. The student learns fundamentals instead of framework overhead.",
+      "A product manager uses Aider to add a search bar to a documentation site. The agent begins writing a full search engine. Ponytail's ladder: 'Already in this codebase? Yes, there's a search function in utils.js.' The agent reuses it. The PM gets the feature in one line instead of fifty."
+    ],
+    "setupOverview": [
+      "Choose your AI agent from the list of supported hosts (Claude Code, Codex, Copilot CLI, Cursor, Windsurf, Cline, Aider, etc.).",
+      "For plugin-based agents (Claude Code, Codex, Copilot CLI, Devin CLI, Pi, OpenCode, Gemini CLI, Qoder, Hermes, CodeWhale, Swival, OpenClaw), run the install command shown in the README under the Install section for your agent.",
+      "For rule-file-based agents (Cursor, Windsurf, Cline, GitHub Copilot Chat, Aider, Kiro, Zed, CodeWhale, Swival, Qoder), copy the matching rules file from this repo into your project's rules folder or project root.",
+      "After installation, the ladder is active every session. You can adjust intensity with commands like /ponytail lite, /ponytail full, /ponytail ultra, or /ponytail off.",
+      "To set a default mode for every new session, set the PONYTAIL_DEFAULT_MODE environment variable to lite, full, ultra, or off, or create a config.json file at ~/.config/ponytail/config.json (or %APPDATA%\\ponytail\\config.json on Windows) with a defaultMode field."
+    ],
+    "steps": [
+      "Open your terminal or command prompt.",
+      "If you are using Claude Code, type: /plugin marketplace add DietrichGebert/ponytail and press Enter.",
+      "Then type: /plugin install ponytail@ponytail and press Enter. (You must send these as two separate prompts.)",
+      "If you are using Codex, type: codex plugin marketplace add DietrichGebert/ponytail and press Enter.",
+      "Then type: codex plugin add ponytail@ponytail and press Enter.",
+      "Run codex and open the /hooks menu, review the two lifecycle hooks, and trust them. Start a new thread.",
+      "If you are using Cursor, navigate to the .cursor/rules/ folder in your project (create it if it doesn't exist).",
+      "Copy the file ponytail.mdc from the Ponytail repo's .cursor/rules/ folder into your project's .cursor/rules/ folder.",
+      "Restart Cursor. The ladder is now active in every session.",
+      "To verify, ask your agent to write a simple feature (like a date picker) and see if it uses a native HTML input instead of a library."
+    ],
+    "success": "Your AI agent now writes less code automatically. For example, asking for a date picker should produce <input type='date'> instead of installing flatpickr and writing a wrapper. You can also run /ponytail to see the current mode, or /ponytail-review to audit a diff for over-engineering.",
+    "next": "Try the /ponytail-review command on your current diff to see what code can be deleted. Explore the /ponytail-audit command to scan your whole repo for over-engineering. Read the benchmarks/results/2026-06-18-agentic.md file in the repo for detailed performance numbers.",
+    "troubleshooting": [
+      "If the plugin doesn't activate, make sure Node.js is on your PATH (including for non-interactive shells). Nix/nvm users may need to add it explicitly.",
+      "If you get an error about missing lifecycle hooks, check that you trusted the hooks in the /hooks menu (for Codex) or that the plugin installed correctly (for Claude Code).",
+      "If the agent still writes verbose code, try setting the mode to ultra with /ponytail ultra. If it's too aggressive, switch to lite with /ponytail lite.",
+      "If commands like /ponytail-review don't work, your agent may not support slash commands. For instruction-only adapters (Cursor, Windsurf, Cline, Copilot Chat), the ladder is always on but commands are not available.",
+      "If you see 'ponytail: command not found', you may have installed the rules file but not the plugin. Check the Install section in the README for your specific agent."
+    ],
+    "screenshots": [],
+    "source": "automatic",
+    "discoveredAt": "2026-07-11T01:49:43+09:00"
+  },
   {
     "id": "auto-openclaw-openclaw",
     "name": "OpenClaw",
     "repo": "openclaw/openclaw",
     "repoUrl": "https://github.com/openclaw/openclaw",
-    "stars": 382478,
+    "stars": 382486,
     "language": "TypeScript",
     "difficulty": "Medium",
     "time": "30 minutes to 1 hour",
@@ -70,6 +144,7 @@ window.AUTO_PROJECTS = [
     ],
     "screenshots": [],
     "source": "automatic",
-    "discoveredAt": "2026-07-11T00:20:44+09:00"
+    "discoveredAt": "2026-07-11T00:20:44+09:00",
+    "maintenanceNote": ""
   }
 ];
