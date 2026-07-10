@@ -504,8 +504,8 @@ function renderInstrument(project) {
 }
 
 function renderHome() {
-  const automaticCount = autoProjects.length;
-  const lastAutomaticUpdate = window.AUTO_PROJECTS_UPDATED_AT || "尚未运行";
+  const codexCount = autoProjects.length;
+  const lastCodexUpdate = window.AUTO_PROJECTS_UPDATED_AT || "尚未整理";
   return `
     <section class="hero">
       <div class="hero-copy">
@@ -527,9 +527,9 @@ function renderHome() {
         </div>
         <div class="signal-grid">
           <div class="signal"><strong>${projects.length}</strong><small>当前收录</small></div>
-          <div class="signal"><strong>${automaticCount}</strong><small>自动发现</small></div>
+          <div class="signal"><strong>${codexCount}</strong><small>Codex 整理</small></div>
           <div class="signal"><strong>18</strong><small>关键截图</small></div>
-          <div class="signal"><strong>每日</strong><small>${escapeHtml(lastAutomaticUpdate)}</small></div>
+          <div class="signal"><strong>每日</strong><small>${escapeHtml(lastCodexUpdate)}</small></div>
         </div>
       </aside>
     </section>
@@ -580,7 +580,7 @@ function renderProjectCards(projectList) {
   grid.innerHTML = projectList.map((project) => `
     <article class="project-card">
       <div class="card-top">
-        <span class="repo-badge">${escapeHtml(project.repo)}${project.source === "automatic" ? " · 每日发现" : ""}</span>
+        <span class="repo-badge">${escapeHtml(project.repo)}${project.source === "codex" ? " · Codex 审阅" : ""}</span>
         <span class="star">${formatStars(project.stars)} stars</span>
       </div>
       <h2>${escapeHtml(project.name)}</h2>
@@ -839,9 +839,9 @@ function renderScreenshots(project) {
   if (!Array.isArray(project.screenshots) || !project.screenshots.length) {
     return `
       <div class="source-note">
-        <span class="result-label external">每日自动收录</span>
+        <span class="result-label external">Codex 每日整理</span>
         <h3>安装界面可能继续变化</h3>
-        <p>这个项目由每日任务自动发现，因此不保存容易过期的大截图。请把左侧步骤和官方 README 对照着看。</p>
+        <p>这个项目由 Codex 核对官方仓库和文档后整理。每日新增项目暂不保存容易过期的大截图，请把左侧步骤和官方 README 对照着看。</p>
         <a class="button ghost" href="${escapeHtml(project.repoUrl)}#readme" target="_blank" rel="noreferrer">打开官方 README</a>
       </div>`;
   }
@@ -886,7 +886,7 @@ function renderDeploy(project) {
         ${list(project.setupOverview)}
         <h2>一步一步做</h2>
         <ol class="step-list">
-          ${project.steps.map((step) => `<li class="deploy-step">${escapeHtml(step)}</li>`).join("")}
+          ${project.steps.map((step) => `<li class="deploy-step">${formatInlineNotes(step)}</li>`).join("")}
         </ol>
         <h2>下一步能做什么</h2>
         <p>${escapeHtml(project.next)}</p>
@@ -936,11 +936,11 @@ function route() {
 const app = document.querySelector("#app");
 const dataUpdatedText = document.querySelector("#dataUpdatedText");
 if (dataUpdatedText) {
-  const automaticUpdate = window.AUTO_PROJECTS_UPDATED_AT;
+  const codexUpdate = window.AUTO_PROJECTS_UPDATED_AT;
   const monthlyUpdate = window.PROJECT_UPDATES_UPDATED_AT;
-  const baseText = automaticUpdate && autoProjects.length
-    ? `自动项目最近更新时间：${automaticUpdate}。当前共收录 ${projects.length} 个项目，Star 数会随 GitHub 数据变化。`
-    : `精选项目数据更新时间：${DATA_UPDATED}。每日自动更新尚未首次运行。`;
+  const baseText = codexUpdate && autoProjects.length
+    ? `Codex 最近整理时间：${codexUpdate}。当前共收录 ${projects.length} 个项目，Star 数会随 GitHub 数据变化。`
+    : `精选项目数据更新时间：${DATA_UPDATED}。Codex 每日整理尚未首次运行。`;
   dataUpdatedText.textContent = monthlyUpdate && monthlyUpdate !== "尚未运行每月检查"
     ? `${baseText} 原仓库最近检查：${monthlyUpdate}。`
     : baseText;
