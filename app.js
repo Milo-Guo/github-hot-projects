@@ -1,6 +1,6 @@
 const DATA_UPDATED = "2026-07-04 17:35 JST";
 
-const projects = [
+const curatedProjects = [
   {
     id: "superpowers",
     name: "Superpowers",
@@ -431,11 +431,34 @@ const projects = [
   }
 ];
 
+const autoProjects = Array.isArray(window.AUTO_PROJECTS) ? window.AUTO_PROJECTS : [];
+const projectUpdates = window.PROJECT_UPDATES && typeof window.PROJECT_UPDATES === "object"
+  ? window.PROJECT_UPDATES
+  : {};
+const projects = [...curatedProjects, ...autoProjects]
+  .filter((project, index, all) => all.findIndex((item) => item.repo === project.repo) === index)
+  .map((project) => ({ ...project, ...(projectUpdates[project.repo.toLowerCase()] || {}) }))
+  .sort((a, b) => Number(b.stars || 0) - Number(a.stars || 0));
+
 function formatStars(stars) {
   if (stars >= 1000) {
     return `${(stars / 1000).toFixed(stars >= 100000 ? 0 : 1)}k`;
   }
   return String(stars);
+}
+
+function formatProjectDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).format(date);
 }
 
 function escapeHtml(value) {
@@ -481,39 +504,64 @@ function renderInstrument(project) {
 }
 
 function renderHome() {
+  const automaticCount = autoProjects.length;
+  const lastAutomaticUpdate = window.AUTO_PROJECTS_UPDATED_AT || "尚未运行";
   return `
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">给想真正用起来的人看的 GitHub 热门项目</p>
         <h1>别只收藏项目，先知道它能帮你做什么。</h1>
-        <p class="lead">这里把 6 个热门仓库整理成一份可研究、可实操的资源库。每个项目都有功能拆解、真实使用例子、部署步骤和截图指引。</p>
+        <p class="lead">这里已经整理了 ${projects.length} 个热门仓库。你可以直接浏览，也可以把自己的工作、学习或生活需求说出来，让需求助手替你找项目并整理落地路线。</p>
         <div class="quick-actions">
-          <a class="button primary" href="#project-list">浏览项目</a>
+          <a class="button primary" href="#need-assistant">说说你的需求</a>
+          <a class="button ghost" href="#project-list">浏览全部项目</a>
         </div>
       </div>
       <aside class="hero-panel" aria-label="站点数据概览">
         <div class="terminal">
-          <p><span>$</span> choose project</p>
-          <p>1. 看它解决什么问题</p>
-          <p>2. 看真实使用场景</p>
-          <p>3. 按截图部署落地</p>
-          <p>4. 遇到报错先查排错表</p>
+          <p><span>$</span> describe your problem</p>
+          <p>1. 先判断真正需求</p>
+          <p>2. 匹配站内已收录项目</p>
+          <p>3. 不够时继续查 GitHub</p>
+          <p>4. 给出可以照做的落地路线</p>
         </div>
         <div class="signal-grid">
-          <div class="signal"><strong>6</strong><small>第一版项目</small></div>
-          <div class="signal"><strong>${DATA_UPDATED}</strong><small>数据更新时间</small></div>
+          <div class="signal"><strong>${projects.length}</strong><small>当前收录</small></div>
+          <div class="signal"><strong>${automaticCount}</strong><small>自动发现</small></div>
           <div class="signal"><strong>18</strong><small>关键截图</small></div>
-          <div class="signal"><strong>0</strong><small>后端依赖</small></div>
+          <div class="signal"><strong>每日</strong><small>${escapeHtml(lastAutomaticUpdate)}</small></div>
         </div>
       </aside>
     </section>
 
+    <section class="need-assistant" id="need-assistant" aria-labelledby="assistantTitle">
+      <div class="assistant-intro">
+        <p class="eyebrow">需求助手</p>
+        <h2 id="assistantTitle">先说你卡在哪，不用先知道项目名。</h2>
+        <p>把场景、电脑系统、会不会写代码、最后想看到什么结果写清楚。助手会先从本站项目里找；确实没有合适的，才去 GitHub 补充查找。</p>
+      </div>
+      <form class="need-form" id="needForm">
+        <label for="needInput">你的需求</label>
+        <textarea id="needInput" name="need" rows="5" maxlength="1200" required placeholder="例如：老板给了我一份 Excel 客户名单，我想做一个只有公司同事能登录的查询网页。我用 Windows，不太会写后端，希望一周内上线。"></textarea>
+        <div class="need-form-footer">
+          <span>写清楚“谁要用、用什么电脑、最后要得到什么”会更准。</span>
+          <button class="button primary" type="submit" id="needSubmit">帮我找方案</button>
+        </div>
+      </form>
+      <div class="prompt-examples" aria-label="需求示例">
+        <button type="button" data-prompt="老师让我做一个能注册登录、保存作业进度的课程网站。我用 Windows，只会一点 HTML，希望三天内做出能演示的版本。">课程网站带登录</button>
+        <button type="button" data-prompt="公司旧后台打开很慢，老板让我找出是哪段前端代码拖慢页面。我不会用浏览器调试工具，希望 AI 能直接帮我检查。">排查网页卡顿</button>
+        <button type="button" data-prompt="我想在自己的电脑上学习训练一个图片分类模型，没有独立显卡，也从没装过 Python AI 环境。">学习图片分类</button>
+      </div>
+      <div class="assistant-result" id="assistantResult" aria-live="polite"></div>
+    </section>
+
     <section id="project-list" aria-label="项目列表">
       <div class="toolbar">
-        <label class="search-box">
-          <span class="sr-only">搜索项目</span>
-          <input id="searchInput" type="search" placeholder="搜索项目名、用途、术语，例如 Supabase、token、登录、前端调试">
-        </label>
+        <div>
+          <p class="eyebrow">项目目录</p>
+          <h2>当前已经整理好的项目</h2>
+        </div>
         <span class="count-pill" id="resultCount">${projects.length} projects</span>
       </div>
       <div class="project-grid" id="projectGrid"></div>
@@ -532,7 +580,7 @@ function renderProjectCards(projectList) {
   grid.innerHTML = projectList.map((project) => `
     <article class="project-card">
       <div class="card-top">
-        <span class="repo-badge">${escapeHtml(project.repo)}</span>
+        <span class="repo-badge">${escapeHtml(project.repo)}${project.source === "automatic" ? " · 每日发现" : ""}</span>
         <span class="star">${formatStars(project.stars)} stars</span>
       </div>
       <h2>${escapeHtml(project.name)}</h2>
@@ -546,29 +594,179 @@ function renderProjectCards(projectList) {
   `).join("");
 }
 
+function projectSearchText(project) {
+  return [
+    project.name,
+    project.repo,
+    project.tagline,
+    project.summary,
+    project.audience,
+    project.needs,
+    ...(project.whatItDoes || []),
+    ...(project.useCases || []),
+    ...(project.dailyExamples || [])
+  ].join(" ").toLowerCase();
+}
+
+function localNeedMatches(query) {
+  const words = query.toLowerCase().match(/[a-z0-9+#.-]{2,}|[\u4e00-\u9fff]{2,}/g) || [];
+  const aliases = {
+    "登录": ["supabase", "auth", "数据库"],
+    "数据库": ["supabase", "postgres"],
+    "后端": ["supabase", "database"],
+    "训练": ["pytorch", "模型", "tensor"],
+    "图片分类": ["pytorch", "模型训练"],
+    "浏览器": ["chrome devtools", "mcp", "前端调试"],
+    "网页卡顿": ["chrome devtools", "performance", "前端调试"],
+    "ai编程": ["claude code", "superpowers", "caveman"],
+    "代码": ["claude code", "superpowers"],
+    "省token": ["caveman", "token"],
+    "废话": ["caveman", "压缩"]
+  };
+  const expanded = [...words];
+  Object.entries(aliases).forEach(([needle, values]) => {
+    if (query.toLowerCase().includes(needle)) expanded.push(...values);
+  });
+  return projects
+    .map((project) => {
+      const text = projectSearchText(project);
+      const score = expanded.reduce((total, word) => total + (text.includes(word) ? 1 : 0), 0);
+      return { project, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score || b.project.stars - a.project.stars)
+    .slice(0, 3);
+}
+
+function renderNeedResult(result, localOnly = false) {
+  const matched = Array.isArray(result.matchedProjects) ? result.matchedProjects : [];
+  const external = Array.isArray(result.externalProjects) ? result.externalProjects : [];
+  const cautions = Array.isArray(result.cautions) ? result.cautions : [];
+  const matchedHtml = matched.map((item) => {
+    const project = findProject(item.id);
+    if (!project) return "";
+    return `
+      <article class="recommendation-card">
+        <div><span class="result-label">站内已收录</span><h3>${escapeHtml(project.name)}</h3></div>
+        <p>${escapeHtml(item.reason || project.tagline)}</p>
+        <div class="card-actions">
+          <a class="button dark" href="#/project/${project.id}">先了解它</a>
+          <a class="button primary" href="#/project/${project.id}/deploy">照步骤部署</a>
+        </div>
+      </article>`;
+  }).join("");
+  const externalHtml = external.map((item) => `
+    <article class="recommendation-card external-recommendation">
+      <div>
+        <span class="result-label external">GitHub 补充找到</span>
+        <h3>${escapeHtml(item.name || item.repo)}</h3>
+        <a class="repo-link" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noreferrer">${escapeHtml(item.repo || item.repoUrl)}</a>
+      </div>
+      <p>${escapeHtml(item.reason || "这个仓库与当前需求较接近。")}</p>
+      ${item.fit ? `<p class="fit-note"><strong>它能解决到哪：</strong>${escapeHtml(item.fit)}</p>` : ""}
+      ${(item.steps || []).length ? `<ol class="result-steps">${item.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>` : ""}
+      <a class="button ghost" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noreferrer">打开仓库核对 README</a>
+    </article>
+  `).join("");
+  const noMatch = !matchedHtml && !externalHtml
+    ? `<div class="empty-state">目前没有找到足够可靠的项目。把操作系统、是否会写代码和最终想得到的结果补充得更具体，再试一次。</div>`
+    : "";
+  return `
+    <div class="result-summary">
+      <span class="assistant-status-dot"></span>
+      <div>
+        <strong>${localOnly ? "先按本站内容做了初步匹配" : "需求路线已经整理好"}</strong>
+        <p>${escapeHtml(result.answer || "下面是与你的需求最接近的方案。")}</p>
+      </div>
+    </div>
+    ${result.firstAction ? `<div class="first-action"><strong>现在先做这一步</strong><p>${escapeHtml(result.firstAction)}</p></div>` : ""}
+    <div class="recommendation-grid">${matchedHtml}${externalHtml}${noMatch}</div>
+    ${cautions.length ? `<div class="result-cautions"><strong>开始前留意</strong><ul>${cautions.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>` : ""}
+    ${localOnly ? `<p class="local-mode-note">当前是本地预览，无法调用线上 AI 和 GitHub 检索。部署到 Vercel 并配置 API Key 后，这里会继续查找本站尚未收录的仓库。</p>` : ""}
+  `;
+}
+
+async function handleNeedSubmit(event) {
+  event.preventDefault();
+  const input = document.querySelector("#needInput");
+  const button = document.querySelector("#needSubmit");
+  const resultBox = document.querySelector("#assistantResult");
+  const query = input.value.trim();
+  if (!query) return;
+
+  button.disabled = true;
+  button.textContent = "正在分析...";
+  resultBox.innerHTML = `<div class="assistant-loading"><span></span><p>正在拆解需求，并检查站内项目和 GitHub 仓库...</p></div>`;
+
+  if (location.protocol === "file:") {
+    const matches = localNeedMatches(query);
+    resultBox.innerHTML = renderNeedResult({
+      answer: matches.length ? "从当前已收录项目里，先找到这些接近的选择。" : "本站项目暂时没有明显匹配。",
+      matchedProjects: matches.map(({ project }) => ({ id: project.id, reason: project.tagline })),
+      externalProjects: [],
+      firstAction: matches.length ? `先打开 ${matches[0].project.name} 的介绍页，确认它的能力边界是否符合你的情况。` : "部署线上 AI 接口后，再让助手到 GitHub 补充检索。",
+      cautions: []
+    }, true);
+    button.disabled = false;
+    button.textContent = "帮我找方案";
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/recommend", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        catalog: projects.map((project) => ({
+          id: project.id,
+          name: project.name,
+          repo: project.repo,
+          tagline: project.tagline,
+          summary: project.summary,
+          needs: project.needs,
+          whatItDoes: project.whatItDoes,
+          useCases: project.useCases
+        }))
+      })
+    });
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      throw new Error("当前预览服务器没有运行 AI 接口，已改用站内初步匹配。");
+    }
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "需求助手暂时不可用");
+    resultBox.innerHTML = renderNeedResult(data);
+  } catch (error) {
+    const matches = localNeedMatches(query);
+    resultBox.innerHTML = `
+      <div class="assistant-error"><strong>线上需求助手没有连通</strong><p>${escapeHtml(error.message)}</p></div>
+      ${renderNeedResult({
+        answer: "先用本站内容给你一个临时结果。",
+        matchedProjects: matches.map(({ project }) => ({ id: project.id, reason: project.tagline })),
+        externalProjects: [],
+        firstAction: matches.length ? `先查看 ${matches[0].project.name}。` : "稍后重试，或直接浏览下面的项目目录。",
+        cautions: []
+      }, true)}`;
+  } finally {
+    button.disabled = false;
+    button.textContent = "帮我找方案";
+  }
+}
+
 function mountHome() {
   app.innerHTML = renderHome();
-  const searchInput = document.querySelector("#searchInput");
-  const applySearch = () => {
-    const q = searchInput.value.trim().toLowerCase();
-    const filtered = projects.filter((project) => {
-      const haystack = [
-        project.name,
-        project.repo,
-        project.tagline,
-        project.summary,
-        project.audience,
-        project.needs,
-        ...project.whatItDoes,
-        ...project.useCases,
-        ...project.terms.flat()
-      ].join(" ").toLowerCase();
-      return haystack.includes(q);
-    });
-    renderProjectCards(filtered);
-  };
-  searchInput.addEventListener("input", applySearch);
   renderProjectCards(projects);
+
+  const form = document.querySelector("#needForm");
+  const input = document.querySelector("#needInput");
+  document.querySelectorAll("[data-prompt]").forEach((button) => {
+    button.addEventListener("click", () => {
+      input.value = button.dataset.prompt;
+      input.focus();
+    });
+  });
+  form.addEventListener("submit", handleNeedSubmit);
 }
 
 function findProject(id) {
@@ -607,6 +805,12 @@ function renderProject(project) {
           <strong>仓库地址</strong>
           <a class="repo-link" href="${project.repoUrl}" target="_blank" rel="noreferrer">${project.repoUrl}</a>
         </div>
+        ${project.lastCheckedAt ? `
+          <div class="source-health ${project.maintenanceNote ? "warning" : ""}">
+            <strong>原仓库追踪</strong>
+            <p>${escapeHtml(project.maintenanceNote || `最近检查：${formatProjectDate(project.lastCheckedAt)}`)}</p>
+            ${project.updateReason ? `<small>最近同步：${escapeHtml(project.updateReason)}</small>` : ""}
+          </div>` : ""}
       </aside>
     </section>
 
@@ -632,6 +836,15 @@ function renderProject(project) {
 }
 
 function renderScreenshots(project) {
+  if (!Array.isArray(project.screenshots) || !project.screenshots.length) {
+    return `
+      <div class="source-note">
+        <span class="result-label external">每日自动收录</span>
+        <h3>安装界面可能继续变化</h3>
+        <p>这个项目由每日任务自动发现，因此不保存容易过期的大截图。请把左侧步骤和官方 README 对照着看。</p>
+        <a class="button ghost" href="${escapeHtml(project.repoUrl)}#readme" target="_blank" rel="noreferrer">打开官方 README</a>
+      </div>`;
+  }
   return `
     <div class="screenshot-list">
       ${project.screenshots.map(([src, title, caption], index) => `
@@ -693,7 +906,7 @@ function renderNotFound() {
     <section class="headline-panel">
       <p class="eyebrow">页面不存在</p>
       <h1>这个项目页还没收录。</h1>
-      <p class="lead">回到首页选择第一版已收录的 6 个项目。</p>
+      <p class="lead">回到首页查看当前已收录的 ${projects.length} 个项目，或者把需求交给需求助手分析。</p>
       <a class="button primary" href="#/">回到项目总览</a>
     </section>
   `;
@@ -721,5 +934,16 @@ function route() {
 }
 
 const app = document.querySelector("#app");
+const dataUpdatedText = document.querySelector("#dataUpdatedText");
+if (dataUpdatedText) {
+  const automaticUpdate = window.AUTO_PROJECTS_UPDATED_AT;
+  const monthlyUpdate = window.PROJECT_UPDATES_UPDATED_AT;
+  const baseText = automaticUpdate && autoProjects.length
+    ? `自动项目最近更新时间：${automaticUpdate}。当前共收录 ${projects.length} 个项目，Star 数会随 GitHub 数据变化。`
+    : `精选项目数据更新时间：${DATA_UPDATED}。每日自动更新尚未首次运行。`;
+  dataUpdatedText.textContent = monthlyUpdate && monthlyUpdate !== "尚未运行每月检查"
+    ? `${baseText} 原仓库最近检查：${monthlyUpdate}。`
+    : baseText;
+}
 window.addEventListener("hashchange", route);
 route();
