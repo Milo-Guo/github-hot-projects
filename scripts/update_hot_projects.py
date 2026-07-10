@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,6 +21,10 @@ AUTO_FILE = ROOT / "data" / "auto-projects.js"
 GITHUB_API = "https://api.github.com"
 OPENAI_API = "https://api.openai.com/v1/responses"
 JST = timezone(timedelta(hours=9), "JST")
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
 
 
 PROJECT_SCHEMA = {
@@ -65,8 +70,30 @@ def request_json(url: str, *, token: str | None = None, method: str = "GET", pay
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         request_headers["Content-Type"] = "application/json"
     request = urllib.request.Request(url, data=data, headers=request_headers, method=method)
-    with urllib.request.urlopen(request, timeout=45) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            if not url.startswith(OPENAI_API):
+                raise
+            response_body = error.read().decode("utf-8", errors="replace")
+            if error.code == 429 and attempt < 3:
+                wait_seconds = 5 * (2 ** attempt)
+                print(f"远程接口触发限流，{wait_seconds} 秒后进行第 {attempt + 2} 次尝试。")
+                time.sleep(wait_seconds)
+                continue
+            try:
+                error_data = json.loads(response_body).get("error", {})
+                error_code = error_data.get("code") or error_data.get("type") or "unknown"
+                error_message = error_data.get("message") or error.reason
+            except (json.JSONDecodeError, AttributeError):
+                error_code = "unknown"
+                error_message = error.reason
+            raise RuntimeError(
+                f"远程接口返回 HTTP {error.code}，错误代码：{error_code}，说明：{error_message}"
+            ) from error
+    raise RuntimeError("远程接口在多次重试后仍未返回结果。")
 
 
 def github_json(path: str, token: str):
