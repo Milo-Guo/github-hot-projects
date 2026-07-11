@@ -1,12 +1,84 @@
 // 此文件由 GitHub Actions 自动维护。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-11 01:49 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-12 00:41 JST";
 window.AUTO_PROJECTS = [
+  {
+    "id": "auto-pewdiepie-archdaemon-odysseus",
+    "name": "Odysseus",
+    "repo": "pewdiepie-archdaemon/odysseus",
+    "repoUrl": "https://github.com/pewdiepie-archdaemon/odysseus",
+    "stars": 82255,
+    "language": "Python",
+    "difficulty": "Medium",
+    "time": "30-60 minutes",
+    "audience": "Developers, tech enthusiasts, and small teams who want a private, all-in-one AI workspace.",
+    "needs": "A computer with Docker and Docker Compose installed, at least 4GB RAM (8GB+ recommended for local models), and basic command-line familiarity.",
+    "tagline": "Self-hosted AI workspace for chat, agents, research, documents, email, notes, calendar, and local model workflows.",
+    "summary": "Odysseus is a self-hosted AI workspace that integrates chat, agents, research, document editing, email management, notes, tasks, and calendar into one platform. It supports local and API models, offers tools like deep research and model comparison, and can be deployed via Docker on your own server.",
+    "whatItDoes": [
+      "Provides a unified interface for chatting with AI models (local or API-based) and using AI agents with tools like file access, shell commands, and memory.",
+      "Includes a cookbook for hardware-aware model recommendations, downloads, and serving.",
+      "Supports deep research: multi-step web research with source reading and report generation.",
+      "Offers a writing-first document editor with AI edits, suggestions, Markdown, HTML, CSV, and syntax highlighting.",
+      "Manages email via IMAP/SMTP with triage, tags, summaries, reminders, and reply drafts.",
+      "Integrates notes, tasks, and calendar with reminders, todos, scheduled agent tasks, and CalDAV sync."
+    ],
+    "ceiling": [
+      "Can run entirely offline using local models, ensuring data privacy and no external API costs.",
+      "Scales from a single-user setup to a small team workspace with multiple users and shared resources.",
+      "Extensible via MCP (Model Context Protocol) and custom skills, allowing integration with external tools and services.",
+      "Supports 2FA authentication and HTTPS for secure remote access."
+    ],
+    "useCases": [
+      "Chat with AI models for brainstorming, coding help, or general Q&A.",
+      "Use AI agents to automate tasks like file processing, web scraping, or running shell commands.",
+      "Conduct deep research on a topic: the AI reads multiple sources and generates a comprehensive report.",
+      "Edit documents with AI assistance: get suggestions, rewrite paragraphs, or generate content.",
+      "Manage email: triage inbox, summarize threads, set reminders, and draft replies.",
+      "Sync notes, tasks, and calendar with CalDAV, and set AI-scheduled tasks."
+    ],
+    "dailyExamples": [
+      "A small business owner uses Odysseus to manage customer emails: the AI triages incoming messages, summarizes long threads, and drafts replies, saving hours each day.",
+      "A teacher uses the deep research feature to quickly gather information for lesson plans: the AI reads multiple web sources and produces a structured report with citations.",
+      "A freelance writer uses the document editor with AI suggestions to polish articles: the AI rewrites awkward sentences and suggests improvements in real time.",
+      "A developer uses the chat and agents to debug code: they ask the AI to analyze error logs and run shell commands to test fixes, all within the workspace.",
+      "A project manager syncs their tasks and calendar via CalDAV, and sets up an agent to send daily reminders and generate progress reports."
+    ],
+    "setupOverview": [
+      "Odysseus runs in Docker containers, so you need Docker and Docker Compose installed on your machine.",
+      "The setup involves cloning the repository, copying the environment file, and running a Docker command.",
+      "After starting, you access the web interface at http://localhost:7000 and get the admin password from the logs.",
+      "For Windows, you need to install Docker Desktop and ensure WSL2 is enabled. Detailed instructions are in the setup guide (docs/setup.md)."
+    ],
+    "steps": [
+      "Install Docker Desktop for Windows from https://www.docker.com/products/docker-desktop/ and ensure WSL2 is enabled during installation.",
+      "Open Command Prompt or PowerShell and run: git clone https://github.com/pewdiepie-archdaemon/odysseus.git",
+      "Change into the cloned directory: cd odysseus",
+      "Copy the example environment file: copy .env.example .env (or cp .env.example .env in PowerShell)",
+      "Edit the .env file if needed (e.g., set your timezone or API keys). For a basic setup, the defaults work.",
+      "Run: docker compose up -d --build (this may take several minutes to download images and build containers).",
+      "Wait for containers to become healthy. Check status with: docker compose ps (all services should show 'Up' or 'healthy').",
+      "Open your browser and go to http://localhost:7000",
+      "Get the first admin password by running: docker compose logs odysseus (look for a line like 'Admin password: ...').",
+      "Log in with username 'admin' and the password from the logs."
+    ],
+    "success": "You see the Odysseus login page at http://localhost:7000 and can log in with the admin password from the logs.",
+    "next": "Explore the interface: start a chat, try the document editor, or set up email. For advanced configuration (GPU support, HTTPS, native installs), refer to the setup guide at docs/setup.md in the repository.",
+    "troubleshooting": [
+      "If docker compose is not recognized, ensure Docker Desktop is running and you have the latest version. Try using 'docker-compose' (with a hyphen) instead.",
+      "If the containers fail to start, check the logs with: docker compose logs. Look for error messages and ensure ports 7000 and others are not in use.",
+      "If you cannot access http://localhost:7000, make sure Docker Desktop is running and the containers are healthy (docker compose ps).",
+      "For Windows-specific issues like WSL2 or file sharing, see the Docker Desktop documentation or the setup guide (docs/setup.md) for Windows instructions."
+    ],
+    "screenshots": [],
+    "source": "automatic",
+    "discoveredAt": "2026-07-12T00:41:47+09:00"
+  },
   {
     "id": "auto-dietrichgebert-ponytail",
     "name": "Ponytail",
     "repo": "DietrichGebert/ponytail",
     "repoUrl": "https://github.com/DietrichGebert/ponytail",
-    "stars": 79950,
+    "stars": 80591,
     "language": "JavaScript",
     "difficulty": "Easy",
     "time": "5 minutes",
@@ -73,14 +145,15 @@ window.AUTO_PROJECTS = [
     ],
     "screenshots": [],
     "source": "automatic",
-    "discoveredAt": "2026-07-11T01:49:43+09:00"
+    "discoveredAt": "2026-07-11T01:49:43+09:00",
+    "maintenanceNote": ""
   },
   {
     "id": "auto-openclaw-openclaw",
     "name": "OpenClaw",
     "repo": "openclaw/openclaw",
     "repoUrl": "https://github.com/openclaw/openclaw",
-    "stars": 382486,
+    "stars": 382579,
     "language": "TypeScript",
     "difficulty": "Medium",
     "time": "30 minutes to 1 hour",
