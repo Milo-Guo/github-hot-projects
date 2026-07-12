@@ -1,12 +1,84 @@
 // 此文件由 GitHub Actions 自动维护。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-12 00:41 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-13 00:45 JST";
 window.AUTO_PROJECTS = [
+  {
+    "id": "auto-affaan-m-ecc",
+    "name": "ECC",
+    "repo": "affaan-m/ECC",
+    "repoUrl": "https://github.com/affaan-m/ECC",
+    "stars": 228840,
+    "language": "JavaScript",
+    "difficulty": "Intermediate",
+    "time": "30 minutes to 1 hour for basic setup; 2-3 hours for full exploration",
+    "audience": "Developers who use AI coding agents like Claude Code, Codex, or Cursor and want to improve their productivity, consistency, and security.",
+    "needs": "A computer with Node.js installed (version 18 or later), a GitHub account, and one of the supported AI agent harnesses (Claude Code, Codex, Cursor, OpenCode, etc.).",
+    "tagline": "The agent harness performance optimization system for Claude Code, Codex, Cursor, and beyond.",
+    "summary": "ECC is a complete system that optimizes AI agent performance across multiple harnesses. It provides skills, instincts, memory management, continuous learning, security scanning, and research-first development workflows. With over 260 skills and support for 7+ agent harnesses, it turns raw agent capabilities into production-ready engineering tools.",
+    "whatItDoes": [
+      "Provides over 260 pre-built skills for common development tasks like code review, testing, security scanning, and documentation.",
+      "Manages agent memory across sessions so the agent remembers past work and context automatically.",
+      "Runs security scans using AgentShield to detect prompt injection, data leaks, and other vulnerabilities.",
+      "Supports multiple agent harnesses (Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot) with consistent behavior.",
+      "Includes a dashboard GUI for managing skills, sessions, and system status without using the command line.",
+      "Offers selective installation so you only install the components you need for your specific languages and tools."
+    ],
+    "ceiling": [
+      "You can orchestrate multiple agents working in parallel on different parts of a project, with automatic context sharing.",
+      "Your agent can learn from past sessions and automatically extract reusable patterns into new skills.",
+      "You can run security audits on every code change before it gets committed, catching vulnerabilities early.",
+      "You can build custom presentations, market research reports, and investor materials directly from agent workflows.",
+      "The system can manage complex multi-service workflows with PM2 integration and cross-harness coordination."
+    ],
+    "useCases": [
+      "Install ECC using the guided setup wizard that detects your harness and language preferences.",
+      "Run /security-scan in Claude Code to check your current project for common vulnerabilities.",
+      "Use /harness-audit to get a detailed report of your agent's configuration and performance.",
+      "Create a new skill by running /instinct-import with a markdown file describing the behavior.",
+      "Manage multiple agent sessions with /sessions to view history and resume previous work.",
+      "Use the dashboard GUI by running npm run dashboard to see system status and manage components."
+    ],
+    "dailyExamples": [
+      "A startup CTO needs to onboard a new developer quickly. They install ECC with the selective install for TypeScript and Python. The new developer runs /harness-audit to see the team's coding standards, then uses the typescript-reviewer skill to get consistent code reviews on their first pull request. The CTO sees the PR passes all quality gates without manual intervention.",
+      "A university professor teaching a software engineering course wants students to follow consistent coding practices. They install ECC on the lab machines with the java-build-resolver and java-reviewer skills. Students run /quality-gate before submitting assignments, and the agent automatically checks for common mistakes and style issues. The professor spends less time on basic corrections and more on advanced concepts.",
+      "A freelance developer juggles multiple client projects with different tech stacks. They install ECC with all language rules and use /multi-plan to create a workflow for each project. When switching between a Python backend and a React frontend project, the agent automatically loads the right skills and memory for each context. The developer saves 30 minutes per context switch.",
+      "An indie game developer wants to create a launch trailer for their new game. They use the manim-video skill to generate animated explainer videos from code, and the remotion-video-creation skill to produce a polished trailer. The agent handles the rendering pipeline and exports a final video ready for social media. The developer publishes the trailer the same day they start."
+    ],
+    "setupOverview": [
+      "You will install ECC using npm, the Node.js package manager.",
+      "The installer will detect your agent harness (Claude Code, Codex, etc.) and configure the appropriate files.",
+      "You can choose which components to install: skills, hooks, rules, commands, or all of them.",
+      "After installation, you can verify everything works by running a status command in your agent.",
+      "Optional: install the GitHub App for private repository support and PR audits."
+    ],
+    "steps": [
+      "Open a terminal (Command Prompt or PowerShell on Windows).",
+      "Make sure Node.js is installed by running: node --version. You should see a version number like v18.0.0 or higher. If not, download Node.js from nodejs.org and install it.",
+      "Navigate to the directory where you want to install ECC (e.g., your project folder or home directory).",
+      "Run the installation command: npx ecc-universal install. This downloads and runs the installer from npm.",
+      "The installer will ask which agent harness you use. Select yours from the list (e.g., Claude Code, Codex, Cursor).",
+      "Choose which components to install. For a full setup, select all: skills, hooks, rules, commands, and dashboard.",
+      "Wait for the installation to complete. You will see a success message with instructions on how to start using ECC.",
+      "Open your agent harness (e.g., Claude Code) and run the command: /ecc status. You should see a summary of installed components and system health."
+    ],
+    "success": "After running /ecc status in your agent, you see a report showing the number of installed skills (e.g., 261 skills), active hooks, and a green checkmark for system health. You can also run /harness-audit to see a detailed configuration report.",
+    "next": "Read the Shorthand Guide in the repository (the-shortform-guide.md) for a deeper understanding of ECC's philosophy and advanced features. Then explore specific skills by running /skills list in your agent.",
+    "troubleshooting": [
+      "If the npx command fails, try installing globally: npm install -g ecc-universal, then run ecc-universal install.",
+      "If your agent doesn't recognize /ecc commands, check that the installation completed successfully by looking for a .ecc folder in your home directory. If missing, re-run the installer.",
+      "For Windows users, if you get permission errors, run the terminal as Administrator or use a user directory (not C:\\Program Files).",
+      "If the dashboard doesn't launch, ensure you have Python installed (for the Tkinter GUI) or use the CLI commands instead.",
+      "Check the official guides in the repository under the-shortform-guide.md and the-longform-guide.md for detailed troubleshooting."
+    ],
+    "screenshots": [],
+    "source": "automatic",
+    "discoveredAt": "2026-07-13T00:45:27+09:00"
+  },
   {
     "id": "auto-pewdiepie-archdaemon-odysseus",
     "name": "Odysseus",
     "repo": "pewdiepie-archdaemon/odysseus",
     "repoUrl": "https://github.com/pewdiepie-archdaemon/odysseus",
-    "stars": 82255,
+    "stars": 82425,
     "language": "Python",
     "difficulty": "Medium",
     "time": "30-60 minutes",
@@ -71,14 +143,15 @@ window.AUTO_PROJECTS = [
     ],
     "screenshots": [],
     "source": "automatic",
-    "discoveredAt": "2026-07-12T00:41:47+09:00"
+    "discoveredAt": "2026-07-12T00:41:47+09:00",
+    "maintenanceNote": ""
   },
   {
     "id": "auto-dietrichgebert-ponytail",
     "name": "Ponytail",
     "repo": "DietrichGebert/ponytail",
     "repoUrl": "https://github.com/DietrichGebert/ponytail",
-    "stars": 80591,
+    "stars": 81139,
     "language": "JavaScript",
     "difficulty": "Easy",
     "time": "5 minutes",
@@ -153,7 +226,7 @@ window.AUTO_PROJECTS = [
     "name": "OpenClaw",
     "repo": "openclaw/openclaw",
     "repoUrl": "https://github.com/openclaw/openclaw",
-    "stars": 382579,
+    "stars": 382671,
     "language": "TypeScript",
     "difficulty": "Medium",
     "time": "30 minutes to 1 hour",
