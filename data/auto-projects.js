@@ -1,76 +1,71 @@
-// 此文件由 GitHub Actions 自动维护。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-13 00:45 JST";
+// 此文件中的项目由 Codex 核对官方仓库和文档后整理。手工精选项目不放在这里。
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-13 21:30 JST";
 window.AUTO_PROJECTS = [
   {
     "id": "auto-affaan-m-ecc",
     "name": "ECC",
     "repo": "affaan-m/ECC",
     "repoUrl": "https://github.com/affaan-m/ECC",
-    "stars": 228840,
+    "stars": 229120,
     "language": "JavaScript",
-    "difficulty": "Intermediate",
-    "time": "30 minutes to 1 hour for basic setup; 2-3 hours for full exploration",
-    "audience": "Developers who use AI coding agents like Claude Code, Codex, or Cursor and want to improve their productivity, consistency, and security.",
-    "needs": "A computer with Node.js installed (version 18 or later), a GitHub account, and one of the supported AI agent harnesses (Claude Code, Codex, Cursor, OpenCode, etc.).",
-    "tagline": "The agent harness performance optimization system for Claude Code, Codex, Cursor, and beyond.",
-    "summary": "ECC is a complete system that optimizes AI agent performance across multiple harnesses. It provides skills, instincts, memory management, continuous learning, security scanning, and research-first development workflows. With over 260 skills and support for 7+ agent harnesses, it turns raw agent capabilities into production-ready engineering tools.",
+    "difficulty": "中等",
+    "time": "约 20 到 40 分钟",
+    "audience": "已经使用 Claude Code、Codex、Cursor 等 AI 编程工具，想把常用流程固定下来的人",
+    "needs": "Node.js 18 以上版本，以及一个已经能正常工作的 AI 编程工具",
+    "tagline": "给 AI 编程工具补上一套技能、规则、检查流程和跨会话工作方式。",
+    "summary": "ECC 不是另一个聊天机器人，而是一套给 Claude Code、Codex、Cursor、OpenCode 等工具使用的工作规则和技能集合。它把代码审查、测试、安全检查、上下文记录和多代理协作整理成可复用的流程。仓库内容很多，正确用法是先选一小部分需要的能力，而不是把全部组件一次装进电脑。",
     "whatItDoes": [
-      "Provides over 260 pre-built skills for common development tasks like code review, testing, security scanning, and documentation.",
-      "Manages agent memory across sessions so the agent remembers past work and context automatically.",
-      "Runs security scans using AgentShield to detect prompt injection, data leaks, and other vulnerabilities.",
-      "Supports multiple agent harnesses (Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot) with consistent behavior.",
-      "Includes a dashboard GUI for managing skills, sessions, and system status without using the command line.",
-      "Offers selective installation so you only install the components you need for your specific languages and tools."
+      "提供大量可复用的 [[skill|技能：一份针对某类任务的操作说明，告诉 AI 要读取什么、按什么顺序做、怎样验收]]，覆盖代码审查、测试、安全、文档、前后端和多种语言。",
+      "为不同 AI 编程工具准备对应的配置和适配文件，让同一套团队规则能在 Claude Code、Codex、Cursor 和 OpenCode 等环境里复用。",
+      "可以用 `/harness-audit`、`/quality-gate` 等流程检查当前 AI 工具的配置、代码质量和验证结果，而不是只看 AI 说“已经完成”。",
+      "包含 AgentShield 安全扫描工具，用来检查提示词注入、密钥暴露、危险权限、Hook 和 MCP 配置等问题。",
+      "提供会话记录、上下文整理和多代理编排方案，适合文件多、任务跨度长、需要多人审查的项目。"
     ],
     "ceiling": [
-      "You can orchestrate multiple agents working in parallel on different parts of a project, with automatic context sharing.",
-      "Your agent can learn from past sessions and automatically extract reusable patterns into new skills.",
-      "You can run security audits on every code change before it gets committed, catching vulnerabilities early.",
-      "You can build custom presentations, market research reports, and investor materials directly from agent workflows.",
-      "The system can manage complex multi-service workflows with PM2 integration and cross-harness coordination."
+      "ECC 的上限不是让模型突然变聪明，而是让团队把反复使用的开发步骤固定下来。规则清楚时，AI 的输出会更一致，也更容易复查。",
+      "仓库组件很多，全部安装会增加上下文和维护负担。官方文档明确建议只选需要的规则和语言包，并警告不要把插件安装和完整手动安装叠加。",
+      "Codex 对 Claude 风格 [[hook|生命周期钩子：在会话开始、调用工具或结束时自动运行的小程序]] 的支持并不完全相同。ECC 在 Codex 里有些能力只能靠 AGENTS.md 和配置文件约束。",
+      "ECC 的 Codex Marketplace 插件路径目前仍受上游加载问题影响。官方 README 把手动同步流程列为更稳妥的 Codex 方案，所以部署页先用 Claude Code 插件演示最短可验证路线。",
+      "安全扫描只能帮助发现风险，不能代替人工审查。涉及生产数据库、密钥、付款或删除操作时，仍要限制权限并检查实际改动。"
     ],
     "useCases": [
-      "Install ECC using the guided setup wizard that detects your harness and language preferences.",
-      "Run /security-scan in Claude Code to check your current project for common vulnerabilities.",
-      "Use /harness-audit to get a detailed report of your agent's configuration and performance.",
-      "Create a new skill by running /instinct-import with a markdown file describing the behavior.",
-      "Manage multiple agent sessions with /sessions to view history and resume previous work.",
-      "Use the dashboard GUI by running npm run dashboard to see system status and manage components."
+      "给团队统一代码审查清单：每次 PR 都让 AI 检查测试、公共接口、README、安全边界和回滚方式，减少不同成员各审各的。",
+      "为某种技术栈选择专项技能，例如只装 TypeScript、React 和测试规则，不把 Java、Go、视频生成等无关内容塞进当前项目。",
+      "运行 AgentShield 检查 AI 工具配置，找出误放在配置文件里的 Token、权限过大的 MCP 服务和可能执行危险命令的 Hook。",
+      "接手旧项目时使用代码库导览、验证循环和工作记录，让 AI 先说明入口、依赖和测试命令，再开始修改。"
     ],
     "dailyExamples": [
-      "A startup CTO needs to onboard a new developer quickly. They install ECC with the selective install for TypeScript and Python. The new developer runs /harness-audit to see the team's coding standards, then uses the typescript-reviewer skill to get consistent code reviews on their first pull request. The CTO sees the PR passes all quality gates without manual intervention.",
-      "A university professor teaching a software engineering course wants students to follow consistent coding practices. They install ECC on the lab machines with the java-build-resolver and java-reviewer skills. Students run /quality-gate before submitting assignments, and the agent automatically checks for common mistakes and style issues. The professor spends less time on basic corrections and more on advanced concepts.",
-      "A freelance developer juggles multiple client projects with different tech stacks. They install ECC with all language rules and use /multi-plan to create a workflow for each project. When switching between a Python backend and a React frontend project, the agent automatically loads the right skills and memory for each context. The developer saves 30 minutes per context switch.",
-      "An indie game developer wants to create a launch trailer for their new game. They use the manim-video skill to generate animated explainer videos from code, and the remotion-video-creation skill to produce a polished trailer. The agent handles the rendering pipeline and exports a final video ready for social media. The developer publishes the trailer the same day they start."
+      "老板让你接手一个离职同事留下的后台，并要求今天先判断能不能改。你可以让 ECC 的代码库导览流程先列出启动命令、入口文件、数据库连接和现有测试，再让 AI 写一份“只读检查报告”。你交给老板的是风险和工期判断，不是一次未经验证的大改。",
+      "学校小组四个人都在用 AI 写同一个课程项目，代码风格越来越乱。把共同的 React、测试和提交规则放进项目后，每个人提交前都跑同一套质量检查。最后验收时，老师问某个接口为什么这样设计，你们能从统一记录里找到理由。",
+      "公司准备接入一个新的 MCP 服务，但你不确定它会读取哪些文件。先在测试仓库运行 AgentShield 扫描，查看密钥、权限和命令执行报告。确认问题后再决定是否加入正式配置，而不是把生产 Token 直接交给未知服务。",
+      "你同时维护 Python 接口和 TypeScript 前端。切换到后端项目时加载 Python 测试规则，切到前端时加载 React 审查规则。这样 AI 不会在 Python 项目里反复建议前端工具，也不会把两个项目的工作记录混在一起。"
     ],
     "setupOverview": [
-      "You will install ECC using npm, the Node.js package manager.",
-      "The installer will detect your agent harness (Claude Code, Codex, etc.) and configure the appropriate files.",
-      "You can choose which components to install: skills, hooks, rules, commands, or all of them.",
-      "After installation, you can verify everything works by running a status command in your agent.",
-      "Optional: install the GitHub App for private repository support and PR audits."
+      "下面使用 ECC 官方推荐的 Claude Code 插件路径做第一次试用，因为步骤短、容易撤销。Codex 用户可以先理解功能，再按官方 README 的 Codex App + CLI 章节选择手动同步方案。",
+      "电脑需要 Node.js 18 以上版本和已经登录可用的 Claude Code。运行 `node --version`，看到 `v18` 或更高版本再继续。",
+      "ECC 官方警告只能从 `github.com/affaan-m/ECC`、`ecc.tools`、官方 npm 包和插件标识 `ecc@ecc` 安装，不要使用第三方重传包。",
+      "第一次不要同时运行插件安装和 `install.ps1 --profile full`，否则可能出现重复技能和重复 Hook。"
     ],
     "steps": [
-      "Open a terminal (Command Prompt or PowerShell on Windows).",
-      "Make sure Node.js is installed by running: node --version. You should see a version number like v18.0.0 or higher. If not, download Node.js from nodejs.org and install it.",
-      "Navigate to the directory where you want to install ECC (e.g., your project folder or home directory).",
-      "Run the installation command: npx ecc-universal install. This downloads and runs the installer from npm.",
-      "The installer will ask which agent harness you use. Select yours from the list (e.g., Claude Code, Codex, Cursor).",
-      "Choose which components to install. For a full setup, select all: skills, hooks, rules, commands, and dashboard.",
-      "Wait for the installation to complete. You will see a success message with instructions on how to start using ECC.",
-      "Open your agent harness (e.g., Claude Code) and run the command: /ecc status. You should see a summary of installed components and system health."
+      "打开 Windows 开始菜单，搜索 `PowerShell` 并打开。运行 `node --version`。如果提示找不到命令，打开 https://nodejs.org 下载 LTS 版，安装后重新打开 PowerShell。",
+      "启动 Claude Code，进入一个专门用于测试的项目。不要第一次就在公司正式项目里安装。",
+      "在 Claude Code 输入框单独发送 `/plugin marketplace add affaan-m/ECC`，等待 Marketplace 添加完成。",
+      "再单独发送 `/plugin install ecc@ecc`。两条命令不要写在同一条消息里。",
+      "关闭并重新打开 Claude Code，然后新建一个会话。运行 `/harness-audit`，让 ECC 检查当前配置。",
+      "阅读报告里列出的组件和问题。第一次只试代码审查或测试相关技能，不要立刻复制全部语言规则。",
+      "如果决定长期使用，打开 https://github.com/affaan-m/ECC#quick-start ，按你的工具选择唯一一种安装路径。Codex 用户重点阅读 `Codex macOS App + CLI Support`，不要把实验性插件路径当成唯一方案。"
     ],
-    "success": "After running /ecc status in your agent, you see a report showing the number of installed skills (e.g., 261 skills), active hooks, and a green checkmark for system health. You can also run /harness-audit to see a detailed configuration report.",
-    "next": "Read the Shorthand Guide in the repository (the-shortform-guide.md) for a deeper understanding of ECC's philosophy and advanced features. Then explore specific skills by running /skills list in your agent.",
+    "success": "重新打开 Claude Code 后，ECC 插件处于已安装状态；运行 `/harness-audit` 能得到当前配置和能力报告；让它检查一个测试改动时能给出具体文件、验证命令和风险，而不是只回复空泛结论。",
+    "next": "先挑一个真实但低风险的任务，例如检查一份 README 或补一个测试。确认流程适合自己后，再逐步加入语言规则和安全扫描。每加一组规则都观察上下文长度和回复质量。",
     "troubleshooting": [
-      "If the npx command fails, try installing globally: npm install -g ecc-universal, then run ecc-universal install.",
-      "If your agent doesn't recognize /ecc commands, check that the installation completed successfully by looking for a .ecc folder in your home directory. If missing, re-run the installer.",
-      "For Windows users, if you get permission errors, run the terminal as Administrator or use a user directory (not C:\\Program Files).",
-      "If the dashboard doesn't launch, ensure you have Python installed (for the Tkinter GUI) or use the CLI commands instead.",
-      "Check the official guides in the repository under the-shortform-guide.md and the-longform-guide.md for detailed troubleshooting."
+      "Marketplace 找不到 ECC：确认输入的是官方仓库 `affaan-m/ECC`，插件标识是 `ecc@ecc`，不要使用旧文章里的其他名称。",
+      "安装后出现重复命令或重复执行：通常是叠加了插件和完整手动安装。按照官方 README 的 `Reset / Uninstall ECC` 章节清理，再只选一种方式安装。",
+      "Node.js 相关 Hook 没运行：在 PowerShell 执行 `where.exe node`，确认 Node 在 PATH 中；使用 nvm 的人还要确保非交互终端能找到 Node。",
+      "Codex 插件能注册但技能加载不完整：这是官方 README 已说明的上游限制。改用仓库里的手动同步流程，并先运行其 `--dry-run` 预览，不要强行重复安装。",
+      "安全扫描报告很多问题时，不要直接使用自动修复处理全部项目。先从密钥暴露、危险命令和过大权限三类高风险项开始人工确认。"
     ],
     "screenshots": [],
-    "source": "automatic",
+    "source": "codex",
     "discoveredAt": "2026-07-13T00:45:27+09:00"
   },
   {
@@ -78,219 +73,211 @@ window.AUTO_PROJECTS = [
     "name": "Odysseus",
     "repo": "pewdiepie-archdaemon/odysseus",
     "repoUrl": "https://github.com/pewdiepie-archdaemon/odysseus",
-    "stars": 82425,
+    "stars": 82571,
     "language": "Python",
-    "difficulty": "Medium",
-    "time": "30-60 minutes",
-    "audience": "Developers, tech enthusiasts, and small teams who want a private, all-in-one AI workspace.",
-    "needs": "A computer with Docker and Docker Compose installed, at least 4GB RAM (8GB+ recommended for local models), and basic command-line familiarity.",
-    "tagline": "Self-hosted AI workspace for chat, agents, research, documents, email, notes, calendar, and local model workflows.",
-    "summary": "Odysseus is a self-hosted AI workspace that integrates chat, agents, research, document editing, email management, notes, tasks, and calendar into one platform. It supports local and API models, offers tools like deep research and model comparison, and can be deployed via Docker on your own server.",
+    "difficulty": "较高",
+    "time": "约 40 到 90 分钟",
+    "audience": "想在自己电脑上搭建 AI 工作台，并把聊天、研究、文档、邮件和日程放在一起的人",
+    "needs": "Windows 10/11、Docker Desktop、WSL2、Git，以及至少一个模型 API 或本地模型服务",
+    "tagline": "一个可以自己部署的 AI 工作台，集成聊天、Agent、研究、文档、邮件、笔记和日历。",
+    "summary": "Odysseus 把多个 AI 工作入口放进同一个网页：聊天、工具型 Agent、深度研究、文档编辑、邮件、笔记、任务和日历。它可以连接云端 API，也能连接本地模型。项目默认分支是更新更快的 `dev`，但官方说明它可能不稳定，所以部署页明确使用更稳妥的 `main` 分支。",
     "whatItDoes": [
-      "Provides a unified interface for chatting with AI models (local or API-based) and using AI agents with tools like file access, shell commands, and memory.",
-      "Includes a cookbook for hardware-aware model recommendations, downloads, and serving.",
-      "Supports deep research: multi-step web research with source reading and report generation.",
-      "Offers a writing-first document editor with AI edits, suggestions, Markdown, HTML, CSV, and syntax highlighting.",
-      "Manages email via IMAP/SMTP with triage, tags, summaries, reminders, and reply drafts.",
-      "Integrates notes, tasks, and calendar with reminders, todos, scheduled agent tasks, and CalDAV sync."
+      "在同一个网页里使用不同模型聊天，并让 Agent 调用文件、命令行、记忆、技能和 [[MCP|模型上下文协议：让 AI 连接外部工具和数据源的一套标准]]。",
+      "提供多步骤研究功能：搜索网页、读取来源并整理报告。最终引用仍要由使用者打开原文核对。",
+      "内置文档编辑器，可处理 Markdown、HTML、CSV 和代码文本，并让 AI 对选中内容提出修改建议。",
+      "通过 IMAP 和 SMTP 接入邮箱，支持邮件分类、线程总结、提醒和回复草稿。",
+      "把笔记、待办、日历和定时 Agent 任务放在一个界面里，并支持 CalDAV 同步。"
     ],
     "ceiling": [
-      "Can run entirely offline using local models, ensuring data privacy and no external API costs.",
-      "Scales from a single-user setup to a small team workspace with multiple users and shared resources.",
-      "Extensible via MCP (Model Context Protocol) and custom skills, allowing integration with external tools and services.",
-      "Supports 2FA authentication and HTTPS for secure remote access."
+      "它可以成为个人或小团队的统一 AI 工作台，但不是安装后就拥有全部模型。你仍要在 Settings 中配置 API，或自己运行 Ollama 等本地模型服务。",
+      "完全本地运行需要合适的 CPU、内存和显卡。电脑带不动大模型时，可以让 Odysseus 本地保存工作区，同时调用云端模型。",
+      "邮件、文件和 Shell 工具权限很高。官方提醒不要关闭认证、不要把原始模型端口暴露到公网，也不要把私密配置提交到 Git。",
+      "默认 `dev` 分支包含最新变化，也更容易不稳定。日常使用应该固定到 `main` 或明确版本，并在更新前备份数据。",
+      "它把工具集中到一起，但不会自动替你建立可靠流程。邮件自动回复、文件修改和命令执行应该先用草稿或只读模式测试。"
     ],
     "useCases": [
-      "Chat with AI models for brainstorming, coding help, or general Q&A.",
-      "Use AI agents to automate tasks like file processing, web scraping, or running shell commands.",
-      "Conduct deep research on a topic: the AI reads multiple sources and generates a comprehensive report.",
-      "Edit documents with AI assistance: get suggestions, rewrite paragraphs, or generate content.",
-      "Manage email: triage inbox, summarize threads, set reminders, and draft replies.",
-      "Sync notes, tasks, and calendar with CalDAV, and set AI-scheduled tasks."
+      "把不同模型放在一个界面里对比回答，适合判断哪一个更适合写作、代码解释或长资料总结。",
+      "导入资料后做多来源研究，让系统生成带来源的初稿，再由你打开引用页面核对。",
+      "连接工作邮箱后先做收件箱分类和回复草稿，不让 AI 自动发送，降低误发风险。",
+      "把项目笔记、任务和日历放在同一工作区，用定时 Agent 每天生成待办提醒。",
+      "连接 Windows 上已经运行的 Ollama，通过 `http://host.docker.internal:11434/v1` 使用本地模型。"
     ],
     "dailyExamples": [
-      "A small business owner uses Odysseus to manage customer emails: the AI triages incoming messages, summarizes long threads, and drafts replies, saving hours each day.",
-      "A teacher uses the deep research feature to quickly gather information for lesson plans: the AI reads multiple web sources and produces a structured report with citations.",
-      "A freelance writer uses the document editor with AI suggestions to polish articles: the AI rewrites awkward sentences and suggests improvements in real time.",
-      "A developer uses the chat and agents to debug code: they ask the AI to analyze error logs and run shell commands to test fixes, all within the workspace.",
-      "A project manager syncs their tasks and calendar via CalDAV, and sets up an agent to send daily reminders and generate progress reports."
+      "老板让你明早汇报一个陌生行业。你在 Deep Research 中输入问题和时间范围，让 Odysseus 先读多篇公开资料并生成带来源的提纲。你逐个打开引用，删掉不可靠结论，再把核对后的内容放进汇报，而不是直接提交 AI 的第一稿。",
+      "你每天收到几十封客户邮件，真正需要回复的只有一部分。先让 Odysseus 按“需要今天处理、等待对方、仅供阅读”生成分类和草稿。你在发送前逐封检查姓名、金额和附件，AI 只负责减少整理时间。",
+      "老师要求小组比较三个模型对同一问题的回答。你把问题放进 Compare 功能，隐藏模型名称让组员先按准确性评分，再揭晓模型。最终报告里既有对比结果，也能说明评价标准。",
+      "你在 Windows 上用 Ollama 跑一个小模型，不想把私人日记发送到云端。把 Odysseus 连接到本机 Ollama，只在测试文件夹中导入几篇日记，确认请求确实走本地端点后再扩大使用范围。",
+      "项目经理每天早上都要问团队今天做什么。把待办和日历同步进工作区，设置定时任务生成“今天到期、已经延误、等待他人”的清单。清单只做提醒，不自动改任务状态。"
     ],
     "setupOverview": [
-      "Odysseus runs in Docker containers, so you need Docker and Docker Compose installed on your machine.",
-      "The setup involves cloning the repository, copying the environment file, and running a Docker command.",
-      "After starting, you access the web interface at http://localhost:7000 and get the admin password from the logs.",
-      "For Windows, you need to install Docker Desktop and ensure WSL2 is enabled. Detailed instructions are in the setup guide (docs/setup.md)."
+      "下面使用官方推荐的 Docker 路径，并明确克隆较稳定的 `main` 分支。第一次只允许本机通过 `127.0.0.1` 访问。",
+      "Windows 需要 Docker Desktop 和 WSL2。Docker Desktop 至少应分配 4GB 内存；准备运行本地模型时通常需要更多内存和显存。",
+      "还需要 Git for Windows。模型 API、邮箱和搜索服务可以在登录后的 Settings 中再配置，基础启动不必先把密钥写入 `.env`。",
+      "默认认证要保持开启。不要把 `APP_BIND` 改成 `0.0.0.0` 后直接暴露到公网。"
     ],
     "steps": [
-      "Install Docker Desktop for Windows from https://www.docker.com/products/docker-desktop/ and ensure WSL2 is enabled during installation.",
-      "Open Command Prompt or PowerShell and run: git clone https://github.com/pewdiepie-archdaemon/odysseus.git",
-      "Change into the cloned directory: cd odysseus",
-      "Copy the example environment file: copy .env.example .env (or cp .env.example .env in PowerShell)",
-      "Edit the .env file if needed (e.g., set your timezone or API keys). For a basic setup, the defaults work.",
-      "Run: docker compose up -d --build (this may take several minutes to download images and build containers).",
-      "Wait for containers to become healthy. Check status with: docker compose ps (all services should show 'Up' or 'healthy').",
-      "Open your browser and go to http://localhost:7000",
-      "Get the first admin password by running: docker compose logs odysseus (look for a line like 'Admin password: ...').",
-      "Log in with username 'admin' and the password from the logs."
+      "打开 https://www.docker.com/products/docker-desktop/ ，点击 Windows 下载按钮。运行安装程序，保留 WSL2 相关默认选项。安装后按提示重启电脑。",
+      "重启后打开 Docker Desktop。第一次出现协议页面时阅读并接受，等待左下角或主界面显示 Docker Engine 正在运行。",
+      "打开 https://git-scm.com/download/win ，下载安装 Git for Windows。安装选项保持默认即可。完成后重新打开 PowerShell。",
+      "在 PowerShell 运行 `git --version` 和 `docker version`。两条命令都能显示版本信息后再继续。",
+      "选择一个容易找到的位置，例如文档目录，然后运行 `git clone --branch main https://github.com/pewdiepie-archdaemon/odysseus.git`。这里指定 `main`，避免默认克隆更不稳定的 `dev`。",
+      "运行 `cd odysseus`，再运行 `Copy-Item .env.example .env`。第一次不要向 `.env` 填入真实邮箱密码或生产密钥。",
+      "运行 `docker compose up -d --build`。第一次会下载和构建多个镜像，可能需要十几分钟。不要在进度还在滚动时关闭 Docker Desktop。",
+      "运行 `docker compose ps`。主要服务应显示 `Up` 或 `healthy`。再运行 `docker compose logs odysseus`，找到第一次登录使用的临时管理员密码。不要截图公开这段日志。",
+      "浏览器打开 http://localhost:7000 ，用户名输入 `admin`，密码填日志里的临时密码。登录后立刻进入 `Settings` 修改密码。",
+      "仍在 Settings 中配置你要使用的模型服务。先发送一条普通测试消息，确认模型能回复，再考虑邮箱、本地模型和远程访问。"
     ],
-    "success": "You see the Odysseus login page at http://localhost:7000 and can log in with the admin password from the logs.",
-    "next": "Explore the interface: start a chat, try the document editor, or set up email. For advanced configuration (GPU support, HTTPS, native installs), refer to the setup guide at docs/setup.md in the repository.",
+    "success": "`docker compose ps` 显示服务正在运行，浏览器能打开 `http://localhost:7000`，你能用日志里的临时密码登录并在 Settings 修改密码；配置模型后发送测试消息能收到回复。",
+    "next": "先新建一份无隐私的测试文档，试用聊天和编辑功能。确认数据保存、模型连接和重启后恢复都正常，再逐个配置邮件、CalDAV 或本地模型。",
     "troubleshooting": [
-      "If docker compose is not recognized, ensure Docker Desktop is running and you have the latest version. Try using 'docker-compose' (with a hyphen) instead.",
-      "If the containers fail to start, check the logs with: docker compose logs. Look for error messages and ensure ports 7000 and others are not in use.",
-      "If you cannot access http://localhost:7000, make sure Docker Desktop is running and the containers are healthy (docker compose ps).",
-      "For Windows-specific issues like WSL2 or file sharing, see the Docker Desktop documentation or the setup guide (docs/setup.md) for Windows instructions."
+      "`docker` 不是命令：确认 Docker Desktop 已启动，并重新打开 PowerShell。Docker Desktop 仍报错时先检查 Windows 功能里的 WSL2 和虚拟化是否可用。",
+      "构建失败或服务不断重启：运行 `docker compose logs --tail=120 odysseus` 查看最近日志，不要反复重装。常见原因是下载中断、端口占用或 `.env` 写错。",
+      "7000 端口被占用：在 `.env` 把 `APP_PORT=7000` 改成 `APP_PORT=7001`，重新运行 `docker compose up -d --build`，然后打开 `http://localhost:7001`。",
+      "找不到管理员密码：运行 `docker compose logs odysseus`，搜索 `admin` 或 `password`。这段密码只用于首次登录，登录后应立即修改。",
+      "连接 Windows 本机 Ollama 时，Docker 容器里不要填 `localhost:11434`，应按官方文档使用 `http://host.docker.internal:11434/v1`。",
+      "准备让手机或其他电脑访问时，先阅读官方 `docs/setup.md` 的安全部分，保持认证开启，并使用可信局域网、Tailscale 或反向代理，不要直接开放公网端口。"
     ],
     "screenshots": [],
-    "source": "automatic",
-    "discoveredAt": "2026-07-12T00:41:47+09:00",
-    "maintenanceNote": ""
+    "source": "codex",
+    "discoveredAt": "2026-07-12T00:41:47+09:00"
   },
   {
     "id": "auto-dietrichgebert-ponytail",
     "name": "Ponytail",
     "repo": "DietrichGebert/ponytail",
     "repoUrl": "https://github.com/DietrichGebert/ponytail",
-    "stars": 81139,
+    "stars": 81830,
     "language": "JavaScript",
-    "difficulty": "Easy",
-    "time": "5 minutes",
-    "audience": "Developers who use AI coding assistants and want them to produce simpler, more efficient code without sacrificing safety.",
-    "needs": "Node.js installed and on your PATH (for Claude Code and Codex plugins; for other agents, just copy a rules file). A supported AI coding agent (Claude Code, Codex, Copilot CLI, Cursor, Windsurf, Cline, Aider, etc.).",
-    "tagline": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-    "summary": "Ponytail is a plugin that installs a decision ladder into AI coding agents (like Claude Code, Codex, Copilot CLI, and many others). Before writing any code, the agent checks: does this feature need to exist? Does the codebase already have it? Does the standard library or the browser provide it natively? Can it be done in one line? Only if all answers are no does it write the minimum code that works. The result is about 54% less code on average, 20% cheaper API costs, 27% faster execution, and 100% safety (no dropped validation, error handling, security, or accessibility).",
+    "difficulty": "容易",
+    "time": "约 10 到 15 分钟",
+    "audience": "经常使用 AI 写代码，但不想让它为小功能引入大框架和大量重复代码的人",
+    "needs": "Node.js，以及 Claude Code、Codex、Cursor 等受支持的 AI 编程工具",
+    "tagline": "让 AI 写代码前先检查现成功能、标准库和浏览器原生能力，尽量少写不必要的代码。",
+    "summary": "Ponytail 给 AI 编程工具加上一套决策阶梯：先问功能是否真的需要，再查项目里有没有现成实现，然后看标准库、浏览器原生能力和已安装依赖能不能完成，最后才写最少的必要代码。项目报告的基准测试显示它在特定任务上减少了代码量、Token 和耗时，但这些数字来自项目自己的测试，不能保证在所有模型和仓库里重复出现。",
     "whatItDoes": [
-      "Installs a decision ladder into your AI agent that makes it check five rungs before writing code: does it need to exist, is it already in the codebase, does the standard library do it, is it a native platform feature, can it be one line, and only then write the minimum.",
-      "Reduces generated code by about 54% on average (up to 94% on over-engineered tasks) compared to the same agent without the skill.",
-      "Lowers API token usage by about 22%, cost by about 20%, and execution time by about 27%.",
-      "Maintains 100% safety: never cuts validation, error handling, security checks, or accessibility.",
-      "Works with over 20 different AI coding agents via plugins, rules files, or AGENTS.md.",
-      "Provides commands like /ponytail-review to audit a diff for over-engineering and /ponytail-audit to scan the whole repo."
+      "让 AI 在写代码前按固定顺序检查需求、现有代码、标准库、平台原生功能和已安装依赖，减少重复造轮子。",
+      "提供 `/ponytail-review` 检查当前改动里有没有过度设计，输出可以删除或改用现成功能的地方。",
+      "提供 `/ponytail-audit` 扫描整个仓库，寻找重复封装、无必要抽象和可以被平台能力替代的代码。",
+      "支持 Claude Code、Codex、Copilot CLI、Cursor、Windsurf、Cline、Aider、OpenClaw 等多种工具。",
+      "无论压缩多少代码，都要求保留输入校验、错误处理、安全检查和可访问性，不把“少写代码”理解成代码高尔夫。"
     ],
     "ceiling": [
-      "The code reduction is biggest on tasks where the agent would normally over-build (e.g., a date picker goes from 404 lines to 23 by using native <input type='date'>) and near zero on code that is already minimal.",
-      "The ladder runs after the agent understands the problem, not instead of it: it still reads the codebase and traces real flows before deciding what to write.",
-      "Lower cost and latency are side effects on models that follow the ladder; a terse reasoning model that spends thinking tokens deliberating the rungs can go the other way (on GPT-5.5 it does).",
-      "The rule is 'write only what the task needs, and never cut validation, error handling, security, or accessibility' – the code ends up small because it is necessary, not golfed."
+      "它最适合纠正 AI 的过度实现，例如为了日期选择器安装大型组件库。对本来就必须复杂的业务逻辑，能减少的代码可能很少。",
+      "项目声称平均减少约 54% 代码、22% Token、20% 成本和 27% 时间，这些结果来自指定仓库、模型和任务的项目基准测试，应当视为参考，不是普遍保证。",
+      "它不会替代需求分析。决策阶梯应该在 AI 读懂相关代码和真实数据流之后运行，否则“少写”也可能变成漏写。",
+      "某些推理模型可能花更多思考 Token 执行阶梯，成本不一定下降。项目 README 也明确记录了这种例外。",
+      "插件包含生命周期 Hook。Codex 安装后需要在 `/hooks` 中检查并信任，不能在没看内容的情况下直接放行。"
     ],
     "useCases": [
-      "Install the plugin in Claude Code with two /plugin commands, then every session automatically applies the ladder.",
-      "Install in Codex with two codex plugin commands, then review and trust its lifecycle hooks in the /hooks menu.",
-      "Install in GitHub Copilot CLI with copilot plugin commands, then use slash commands like /ponytail:ponytail ultra to set intensity.",
-      "For Cursor, Windsurf, or Cline, copy the matching rules file from this repo into your project's rules folder (e.g., .cursor/rules/ponytail.md).",
-      "For Aider, Kiro, Zed, or CodeWhale, copy AGENTS.md from this repo into your project root.",
-      "Use commands like /ponytail-review to review the current diff for over-engineering and get a delete-list of unnecessary code."
+      "添加日期、颜色或文件选择控件时，先检查 HTML 原生输入是否已经够用，避免多装一个前端库。",
+      "给旧接口做小修复时，阻止 AI 顺手引入工厂、抽象层和无关文件重构。",
+      "提交 PR 前运行 `/ponytail-review`，把新增代码中的重复帮助函数和项目里已有实现找出来。",
+      "维护小型课程项目时，要求 AI 优先用浏览器和语言基础能力，让代码保持在学生能解释的范围内。"
     ],
     "dailyExamples": [
-      "A startup CTO asks Claude Code to add a date picker to the React frontend. Without Ponytail, the agent installs flatpickr, writes a wrapper component, adds a stylesheet, and starts a discussion about timezones. With Ponytail, the agent writes <input type='date'> and moves on. The CTO saves hours of review and bundle size.",
-      "A senior engineer uses Codex to refactor a legacy API endpoint. The agent starts to extract a factory pattern. Ponytail's ladder kicks in: 'Does this need to exist? No, the current code works and the refactor adds no value.' The agent skips it. The engineer avoids a pointless 200-line change.",
-      "A freelance developer uses Copilot CLI to generate a color picker component. Without Ponytail, the agent produces 287 lines of custom JavaScript. With Ponytail, it writes <input type='color'> (23 lines). The developer ships faster and the page loads quicker.",
-      "A teacher asks Cursor to add a simple counter to a student's HTML page. The agent starts to import React. Ponytail's ladder checks: 'Stdlib does it? No. Native platform feature? Yes, the browser has a built-in way.' The agent writes a plain JavaScript onclick handler. The student learns fundamentals instead of framework overhead.",
-      "A product manager uses Aider to add a search bar to a documentation site. The agent begins writing a full search engine. Ponytail's ladder: 'Already in this codebase? Yes, there's a search function in utils.js.' The agent reuses it. The PM gets the feature in one line instead of fifty."
+      "老板让你今天给报名页面加一个生日选择框。AI 原本准备安装日期组件、写包装层和样式文件。Ponytail 会先检查浏览器原生能力，发现 `<input type='date'>` 已经满足当前需求。你测试浏览器兼容性后，用更小的改动按时上线。",
+      "同事报了一个登录接口的空值错误，只需要补一处校验。AI 开始建议重构整个认证模块时，Ponytail 会把任务拉回实际范围：找到空值来源、补校验、补测试，不改无关目录。PR 更容易审，也更容易回滚。",
+      "老师让你做一个网页计数器，你只学过 HTML 和 JavaScript。AI 准备新建 React 项目时，决策阶梯会先判断普通按钮和事件监听已经够用。最后的代码更短，你也能在答辩时逐行解释。",
+      "你维护两个页面，它们都需要同样的搜索过滤。AI 想再写一份新函数，Ponytail 先搜索代码库，找到 `utils.js` 里的现成实现。你复用并补一个测试，避免以后修两份相同逻辑。",
+      "PR 已经能工作，但新增了五个只有一次调用的包装函数。运行 `/ponytail-review` 后，它列出每个包装函数的调用位置和可合并方案。你逐项确认，而不是一键删除，最后保留真正提高可读性的两个。"
     ],
     "setupOverview": [
-      "Choose your AI agent from the list of supported hosts (Claude Code, Codex, Copilot CLI, Cursor, Windsurf, Cline, Aider, etc.).",
-      "For plugin-based agents (Claude Code, Codex, Copilot CLI, Devin CLI, Pi, OpenCode, Gemini CLI, Qoder, Hermes, CodeWhale, Swival, OpenClaw), run the install command shown in the README under the Install section for your agent.",
-      "For rule-file-based agents (Cursor, Windsurf, Cline, GitHub Copilot Chat, Aider, Kiro, Zed, CodeWhale, Swival, Qoder), copy the matching rules file from this repo into your project's rules folder or project root.",
-      "After installation, the ladder is active every session. You can adjust intensity with commands like /ponytail lite, /ponytail full, /ponytail ultra, or /ponytail off.",
-      "To set a default mode for every new session, set the PONYTAIL_DEFAULT_MODE environment variable to lite, full, ultra, or off, or create a config.json file at ~/.config/ponytail/config.json (or %APPDATA%\\ponytail\\config.json on Windows) with a defaultMode field."
+      "下面按 Codex 插件安装写。需要 Codex CLI 或 Codex 桌面应用，并确保 Node.js 在 PATH 中。",
+      "插件会注册两个生命周期 Hook。安装后必须打开 `/hooks` 查看内容并明确是否信任。",
+      "默认模式是 `full`，还可以切换 `lite`、`ultra` 或 `off`。第一次保持默认，不要因为示例数字直接使用最激进模式。",
+      "只从 `DietrichGebert/ponytail` 官方 Marketplace 安装。"
     ],
     "steps": [
-      "Open your terminal or command prompt.",
-      "If you are using Claude Code, type: /plugin marketplace add DietrichGebert/ponytail and press Enter.",
-      "Then type: /plugin install ponytail@ponytail and press Enter. (You must send these as two separate prompts.)",
-      "If you are using Codex, type: codex plugin marketplace add DietrichGebert/ponytail and press Enter.",
-      "Then type: codex plugin add ponytail@ponytail and press Enter.",
-      "Run codex and open the /hooks menu, review the two lifecycle hooks, and trust them. Start a new thread.",
-      "If you are using Cursor, navigate to the .cursor/rules/ folder in your project (create it if it doesn't exist).",
-      "Copy the file ponytail.mdc from the Ponytail repo's .cursor/rules/ folder into your project's .cursor/rules/ folder.",
-      "Restart Cursor. The ladder is now active in every session.",
-      "To verify, ask your agent to write a simple feature (like a date picker) and see if it uses a native HTML input instead of a library."
+      "打开 Windows 开始菜单，搜索并打开 PowerShell。运行 `node --version`，确认能看到版本号。",
+      "在 PowerShell 运行 `codex plugin marketplace add DietrichGebert/ponytail`，等待 Marketplace 添加完成。",
+      "运行 `codex plugin add ponytail@ponytail`。命令完成后关闭并重新打开 Codex 桌面应用；使用 CLI 的人重新运行 `codex`。",
+      "在新会话中输入 `/hooks`。找到 Ponytail 的两个 Hook，先阅读它们会在什么时机运行，再选择信任。",
+      "新建一个专门用于测试的小项目或分支，不要直接拿未提交的正式代码试。",
+      "让 Codex 完成一个小任务，例如“给这个 HTML 页面加日期选择，不安装新依赖”。观察它是否优先使用原生输入。",
+      "运行 `/ponytail-review` 检查当前改动。如果能列出具体文件和可简化位置，说明命令已加载。",
+      "需要暂时停用时输入 `/ponytail off`；要恢复默认模式输入 `/ponytail full`。卸载命令是 `codex plugin remove ponytail`。"
     ],
-    "success": "Your AI agent now writes less code automatically. For example, asking for a date picker should produce <input type='date'> instead of installing flatpickr and writing a wrapper. You can also run /ponytail to see the current mode, or /ponytail-review to audit a diff for over-engineering.",
-    "next": "Try the /ponytail-review command on your current diff to see what code can be deleted. Explore the /ponytail-audit command to scan your whole repo for over-engineering. Read the benchmarks/results/2026-06-18-agentic.md file in the repo for detailed performance numbers.",
+    "success": "重启 Codex 后能在 `/hooks` 看到 Ponytail Hook；`/ponytail-review` 可以分析当前改动；处理简单功能时，Codex 会先复用现有代码或平台原生能力，并继续保留校验和错误处理。",
+    "next": "找一个已经提交过的真实小功能，在新分支上分别让 AI 开启和关闭 Ponytail 完成。比较 `git diff`、测试结果和可读性，不要只比较代码行数。",
     "troubleshooting": [
-      "If the plugin doesn't activate, make sure Node.js is on your PATH (including for non-interactive shells). Nix/nvm users may need to add it explicitly.",
-      "If you get an error about missing lifecycle hooks, check that you trusted the hooks in the /hooks menu (for Codex) or that the plugin installed correctly (for Claude Code).",
-      "If the agent still writes verbose code, try setting the mode to ultra with /ponytail ultra. If it's too aggressive, switch to lite with /ponytail lite.",
-      "If commands like /ponytail-review don't work, your agent may not support slash commands. For instruction-only adapters (Cursor, Windsurf, Cline, Copilot Chat), the ladder is always on but commands are not available.",
-      "If you see 'ponytail: command not found', you may have installed the rules file but not the plugin. Check the Install section in the README for your specific agent."
+      "`codex plugin` 不是命令：先确认 Codex 已更新到支持插件的版本，并在 PowerShell 运行 `codex --version`。",
+      "安装后没有自动生效：重启 Codex，再打开 `/hooks`。如果 Node 不在非交互环境的 PATH 中，技能可能存在但自动激活 Hook 不会运行。",
+      "命令存在但 AI 仍然写很多代码：先确认当前模式不是 `off`，再用 `/ponytail full`。不要立刻切 `ultra`，先检查任务是否本来就需要复杂实现。",
+      "AI 为了少写代码删掉校验或安全处理：这违反项目规则。回退该改动，并在提示里明确保留信任边界校验、错误处理和可访问性。",
+      "只复制了 Cursor 等工具的规则文件时，可能没有斜杠命令。这类适配方式只提供常驻规则，具体功能取决于对应宿主。"
     ],
     "screenshots": [],
-    "source": "automatic",
-    "discoveredAt": "2026-07-11T01:49:43+09:00",
-    "maintenanceNote": ""
+    "source": "codex",
+    "discoveredAt": "2026-07-11T01:49:43+09:00"
   },
   {
     "id": "auto-openclaw-openclaw",
     "name": "OpenClaw",
     "repo": "openclaw/openclaw",
     "repoUrl": "https://github.com/openclaw/openclaw",
-    "stars": 382671,
+    "stars": 382790,
     "language": "TypeScript",
-    "difficulty": "Medium",
-    "time": "30 minutes to 1 hour",
-    "audience": "Individuals who want a private, single-user AI assistant that runs locally and integrates with multiple messaging platforms.",
-    "needs": "A computer running Windows, macOS, or Linux with Node.js 22.19+ or Node 24 installed. An internet connection for initial setup and model access. A messaging app account (e.g., Telegram, WhatsApp) if you want to use that channel.",
-    "tagline": "Your own personal AI assistant. Any OS. Any Platform. The lobster way.",
-    "summary": "OpenClaw is a personal AI assistant you run on your own devices. It answers you on the channels you already use, can speak and listen on macOS/iOS/Android, and renders a live Canvas you control. The Gateway acts as the control plane, and the product is the assistant itself.",
+    "difficulty": "中等",
+    "time": "约 30 到 60 分钟",
+    "audience": "想把 AI 助手放在自己电脑上，并通过网页或聊天软件随时使用的人",
+    "needs": "Windows 10/11、Node.js 22.19 以上版本、DeepSeek 等模型服务的 API Key",
+    "tagline": "在自己的电脑上运行一个长期在线的 AI 助手，还能接入 Telegram、Discord 等聊天软件。",
+    "summary": "OpenClaw 是一个运行在你自己设备上的个人 AI 助手。装好后，你可以先在浏览器控制台里和它聊天，再按需要接入 Telegram、Discord、Slack、飞书等渠道。它能调用本机工具、技能和定时任务，但权限也比普通聊天机器人更大，所以应该先从低风险任务开始。",
     "whatItDoes": [
-      "Runs a personal AI assistant on your own devices, keeping your data local and under your control.",
-      "Connects to over 20 messaging platforms including WhatsApp, Telegram, Slack, Discord, iMessage, and more, so you can chat with the assistant from your preferred app.",
-      "Supports voice interaction on macOS, iOS, and Android with wake words and continuous talk mode.",
-      "Provides a live Canvas workspace where the agent can render visual content and you can interact with it.",
-      "Allows multi-agent routing so different channels or contacts can be handled by separate agent configurations.",
-      "Includes a built-in onboarding wizard that guides you through setting up the gateway, channels, and skills step by step."
+      "它在电脑上启动一个 [[Gateway|网关：常驻后台的控制中心，负责连接模型、聊天渠道、工具和会话]]。浏览器、手机聊天软件和自动任务都通过这个入口找到你的助手。",
+      "它可以连接 Telegram、Discord、Slack、飞书、WhatsApp、QQ、微信和 WebChat 等渠道。你不必每次坐到电脑前，手机发一条消息也能继续同一个助手任务。",
+      "它有浏览器、文件、命令行、定时任务和 [[skill|技能：一份专门的任务说明，规定助手处理某类工作时能做什么、按什么顺序做]] 等工具。真正能做多少，取决于你给它接了哪些工具和权限。",
+      "它支持多个隔离的助手配置。比如工作群里的助手只读项目资料，私人 Telegram 里的助手可以处理个人笔记，两边不用共用同一套工作目录。",
+      "它带有浏览器控制台。第一次安装不需要先折腾聊天软件，运行 `openclaw dashboard` 就能打开网页，先确认模型能正常回复。"
     ],
     "ceiling": [
-      "You can deploy the assistant on your own hardware with full control over data and security, without relying on third-party cloud services.",
-      "The assistant can be accessed from virtually any messaging app you use daily, creating a unified inbox for AI interactions.",
-      "Advanced users can configure sandboxing, custom skills, cron jobs, webhooks, and multi-agent setups for complex automation workflows."
+      "最简单的用法是把它当成本机版聊天助手。再往上可以接聊天渠道、定时任务、浏览器和自定义技能，让它长期处理固定工作。",
+      "它不是完全离线的 AI。程序运行在你的电脑上，但如果使用 DeepSeek、OpenAI 等云端模型，消息内容仍会发送给对应模型服务。是否本地运行和数据是否离开电脑是两件事。",
+      "主会话里的工具默认可能拥有较高的本机权限。官方文档建议给非主会话配置 [[sandbox|沙箱：把程序限制在隔离环境里，避免它随意访问整台电脑]]，接入群聊或公开入口前尤其要做。",
+      "它不会因为装好就自动懂你的公司制度、课程资料或文件分类。你仍要准备资料、写清规则，并检查第一次执行结果。复杂自动化应该先用测试文件跑通。"
     ],
     "useCases": [
-      "Send a message to the assistant from any connected channel and get a response.",
-      "Use the CLI to send messages or start a conversation with the agent directly from the terminal.",
-      "Configure the assistant to handle different channels with separate agent personalities or capabilities.",
-      "Enable voice wake on macOS or iOS to start a conversation hands-free.",
-      "Use the Canvas feature to have the agent generate diagrams, charts, or interactive content.",
-      "Set up cron jobs or webhooks to automate tasks triggered by schedules or external events."
+      "个人资料问答：给助手一个专门的工作目录，放入课程笔记、会议纪要或项目说明。以后从浏览器问“上次会议决定了什么”，让它先查这些资料再回答。",
+      "手机遥控固定任务：接入 Telegram 后，在外面发“整理今天下载目录里的 PDF 名单”。电脑上的 Gateway 收到消息后调用已配置的技能，完成后把结果回到 Telegram。",
+      "定时提醒和汇总：用 [[cron job|定时任务：按固定时间自动触发的任务]] 在每天晚上生成学习记录，或者每周一读取指定目录，列出上周新增文件。",
+      "多身份分工：为工作、学习和个人生活分别创建 agent。每个 agent 使用自己的目录、会话和权限，减少私人资料混进工作回复的情况。",
+      "远程检查开发环境：开发者离开电脑后，可以从手机询问测试是否通过、服务是否还在运行。涉及修改或重启时，先让助手报告状态，再由你确认执行。"
     ],
     "dailyExamples": [
-      "A small business owner receives customer inquiries on WhatsApp and Telegram. They set up OpenClaw to answer common questions automatically, saving hours each day. The assistant replies with product info and hours, and escalates complex issues to the owner via Slack.",
-      "A teacher uses OpenClaw to manage class schedules and reminders. They message the assistant on Telegram to ask 'What's my next class?' and get an instant reply. They also set up a cron job to send a daily summary to their email.",
-      "A software developer integrates OpenClaw with their team's Discord server. The assistant monitors a channel for bug reports, logs them to a GitHub issue, and notifies the team. They also use the Canvas to visualize code architecture during discussions.",
-      "A writer uses OpenClaw on macOS with voice wake. They say 'Hey Claw, start a new note' and dictate ideas. The assistant transcribes and saves the note to a local file. Later, they ask the assistant to summarize the week's notes via iMessage.",
-      "A hobbyist runs OpenClaw on a home server and connects it to their personal website via WebChat. Visitors can ask the assistant about the hobbyist's projects, and it responds with curated information from a knowledge base."
+      "老板周五下午突然要一份“这周客户反馈都在说什么”。你平时把客服导出的文本放进固定文件夹，给 OpenClaw 配一个只读该目录的总结技能。然后在 Telegram 发“按产品问题、退款原因、反复出现的建议整理本周反馈，并标出原文件名”。它先给你草稿，你核对后再交，不需要临时翻几十份记录。",
+      "老师要求每天记录毕业设计进度，但你总是到周末才想起来。可以设一个晚上 10 点的定时任务，让助手在 Telegram 问“今天改了什么、卡在哪里、明天先做哪一步”。你回复三句话，它把内容追加到项目日志。周报时再让它按日期汇总。",
+      "你在外面收到同事消息，说公司演示网页打不开。不要直接让助手乱修。先从手机发“只检查服务状态和最近 50 行日志，不要改文件，也不要重启”。它把状态发回来后，你确认是服务停止，再单独批准启动命令。这个过程比直接开放全权限稳妥。",
+      "家里电脑里有一堆合同、发票和说明书，文件名乱得找不到。先复制十个测试文件到新文件夹，让助手按“年份_类型_主题”给出重命名预览。你看过列表后再允许执行。确认规则没问题，再扩大到正式目录。",
+      "你同时参加两个课程小组，每个群里讨论的内容完全不同。可以给两个 Discord 频道绑定不同 agent：一个只看数据分析课程资料，另一个只看网页项目目录。这样问同一句“下一步做什么”，它们会按各自资料回答，不会串项目。"
     ],
     "setupOverview": [
-      "OpenClaw runs on your own machine and is installed via npm, pnpm, or bun.",
-      "The recommended setup uses the 'openclaw onboard' command which walks you through configuration interactively.",
-      "You need Node.js version 22.19 or higher (Node 24 recommended).",
-      "The Gateway daemon runs in the background so the assistant is always available.",
-      "Optional companion apps are available for Windows, macOS, iOS, and Android to enhance the experience."
+      "下面按 Windows 10/11 和现有 DeepSeek API Key 来写。安装命令来自 OpenClaw 官方 Getting Started 和 DeepSeek Provider 文档。",
+      "Node.js 需要 22.19、23.11 或 24 以上版本，官方推荐 Node.js 24。先在 PowerShell 运行 `node --version`，看到 `v24` 或不低于 `v22.19.0` 才继续。",
+      "OpenClaw 本身免费开源，但模型调用会产生 API 费用。先用少量余额测试，不要把 API Key 发到聊天群、截图或提交到 GitHub。",
+      "第一次只使用浏览器控制台。等确认回复正常后，再接 Telegram 等外部渠道，可以少排查一层问题。"
     ],
     "steps": [
-      "Open a terminal (Command Prompt or PowerShell) on Windows.",
-      "Install Node.js 22.19+ from https://nodejs.org if not already installed. Verify by running 'node --version' in the terminal.",
-      "Install OpenClaw globally by running: npm install -g openclaw@latest",
-      "Start the onboarding wizard by running: openclaw onboard --install-daemon",
-      "Follow the interactive prompts to set up your gateway, workspace, and connect a messaging channel (e.g., Telegram).",
-      "Once onboarding completes, check that the gateway is running by typing: openclaw gateway status",
-      "Send a test message to the assistant using: openclaw message send --target +1234567890 --message 'Hello from OpenClaw' (replace with your own phone number or channel identifier).",
-      "Alternatively, open your connected messaging app and send a message to the assistant directly."
+      "打开 https://nodejs.org/en/download 。在页面里选择 Windows 的安装包，下载并运行 `.msi`。安装窗口一路保留默认选项，点 `Next`，最后点 `Install` 和 `Finish`。如果电脑已经装好合格版本，可以跳过。",
+      "点击 Windows 开始菜单，在搜索框输入 `PowerShell`，打开 `Windows PowerShell`。不需要先用管理员身份。输入 `node --version` 后按回车。成功标志是看到 `v24.x.x`，或者至少 `v22.19.0`。如果提示找不到命令，关闭 PowerShell 重新打开；仍不行就重新安装 Node.js。",
+      "在同一个 PowerShell 窗口运行 `iwr -useb https://openclaw.ai/install.ps1 | iex`。这是官方 Windows 安装脚本。等待命令结束，再运行 `openclaw --version`。看到版本号说明主程序已经进入系统路径。",
+      "运行 `openclaw plugins install @openclaw/deepseek-provider` 安装官方 DeepSeek Provider 插件。这里的 [[provider|模型提供方插件：负责让 OpenClaw 按某家 API 的格式发送请求]] 只是让 OpenClaw 能调用 DeepSeek，不会替网站更新文章。",
+      "运行 `openclaw onboard --install-daemon`。向导询问模型提供方时选择 DeepSeek，认证方式选择 API Key。把你在 https://platform.deepseek.com/api_keys 创建的 Key 粘贴进去。终端输入密钥时可能不显示字符，这是正常的。其他可选渠道先选择跳过。",
+      "向导完成后运行 `openclaw gateway status`。成功时应看到 Gateway 正在运行，并监听 18789 端口。这里的 [[daemon|后台服务：关闭当前 PowerShell 后仍继续运行的程序]] 会让助手保持可用。",
+      "运行 `openclaw dashboard`。默认浏览器会打开控制台。在聊天框输入“只回复：OpenClaw 已连接”，然后发送。页面收到对应回复，说明 Gateway、DeepSeek Key 和模型调用都正常。",
+      "最后运行 `openclaw doctor` 做一次检查。先处理红色错误，再考虑接 Telegram。Telegram 的官方教程在 https://docs.openclaw.ai/channels/telegram ，不要一开始同时配置多个渠道。"
     ],
-    "success": "You will see the gateway status as 'running' and receive a reply from the assistant in your chosen messaging app or in the terminal after sending a test message.",
-    "next": "Explore the documentation at https://docs.openclaw.ai to configure additional channels, set up skills, enable voice features, or customize the assistant's behavior. You can also run 'openclaw doctor' to check for any configuration issues.",
+    "success": "PowerShell 中 `openclaw gateway status` 显示 Gateway 正在运行；执行 `openclaw dashboard` 后浏览器能打开控制台；发送测试消息后能收到 DeepSeek 返回的回复。这三个现象同时出现，才算基础安装完成。",
+    "next": "先建一个只放测试资料的新文件夹，让助手读取并总结其中一份无隐私的文档。确认它只访问你指定的位置，再学习 Telegram 配对、技能和定时任务。接入外部聊天前，阅读 https://docs.openclaw.ai/gateway/security ，并保留默认的私信配对策略。",
     "troubleshooting": [
-      "If the 'openclaw' command is not found, ensure Node.js is installed correctly and that npm global packages are in your PATH. Restart your terminal.",
-      "If the gateway fails to start, check the logs by running 'openclaw gateway --verbose' in the foreground to see error messages.",
-      "If you cannot connect a messaging channel, refer to the channel-specific setup guide at https://docs.openclaw.ai/channels and ensure you have the correct API keys or tokens.",
-      "If the assistant does not respond, verify that the gateway is running with 'openclaw gateway status' and that your channel is properly paired. Use 'openclaw pairing approve' if needed.",
-      "For permission issues on Windows, run the terminal as Administrator when installing the daemon. For macOS, you may need to grant permissions in System Preferences."
+      "`node` 或 `openclaw` 提示不是命令：先关闭全部 PowerShell 窗口再重开。运行 `npm config get prefix` 检查 npm 全局目录；仍无效时重新执行官方安装脚本。",
+      "向导里看不到 DeepSeek：确认已经成功运行 `openclaw plugins install @openclaw/deepseek-provider`，然后运行 `openclaw gateway restart`，再重新执行 onboarding。",
+      "提示 401、Unauthorized 或 invalid API key：到 https://platform.deepseek.com/api_keys 新建 Key，复制时不要带前后空格；同时确认 DeepSeek 账户有可用余额。旧 Key 如果已经泄露，应立即删除。",
+      "`gateway status` 不是 running：运行 `openclaw gateway stop`，再运行 `openclaw gateway --port 18789 --verbose`。前台日志会直接显示端口占用、配置错误或插件错误。修好后按 `Ctrl+C` 停止，再重启后台服务。",
+      "Dashboard 能打开但没有回复：先运行 `openclaw models list --provider deepseek`。如果列表为空，说明 Provider 或 Key 没配好；如果能看到模型，再运行 `openclaw doctor` 查看具体错误。",
+      "准备接入 Telegram、Discord 或群聊时，不要把私信策略直接改成完全开放。默认 [[pairing|配对：陌生用户先获得验证码，只有你批准后才能和助手对话]] 能挡住未经允许的访问。"
     ],
     "screenshots": [],
-    "source": "automatic",
-    "discoveredAt": "2026-07-11T00:20:44+09:00",
-    "maintenanceNote": ""
+    "source": "codex",
+    "discoveredAt": "2026-07-11T00:20:44+09:00"
   }
 ];
