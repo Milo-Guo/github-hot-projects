@@ -1,12 +1,221 @@
 // 此文件中的项目由 Codex 核对官方仓库和文档后整理。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-11 00:42 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-13 21:30 JST";
 window.AUTO_PROJECTS = [
+  {
+    "id": "auto-affaan-m-ecc",
+    "name": "ECC",
+    "repo": "affaan-m/ECC",
+    "repoUrl": "https://github.com/affaan-m/ECC",
+    "stars": 229120,
+    "language": "JavaScript",
+    "difficulty": "中等",
+    "time": "约 20 到 40 分钟",
+    "audience": "已经使用 Claude Code、Codex、Cursor 等 AI 编程工具，想把常用流程固定下来的人",
+    "needs": "Node.js 18 以上版本，以及一个已经能正常工作的 AI 编程工具",
+    "tagline": "给 AI 编程工具补上一套技能、规则、检查流程和跨会话工作方式。",
+    "summary": "ECC 不是另一个聊天机器人，而是一套给 Claude Code、Codex、Cursor、OpenCode 等工具使用的工作规则和技能集合。它把代码审查、测试、安全检查、上下文记录和多代理协作整理成可复用的流程。仓库内容很多，正确用法是先选一小部分需要的能力，而不是把全部组件一次装进电脑。",
+    "whatItDoes": [
+      "提供大量可复用的 [[skill|技能：一份针对某类任务的操作说明，告诉 AI 要读取什么、按什么顺序做、怎样验收]]，覆盖代码审查、测试、安全、文档、前后端和多种语言。",
+      "为不同 AI 编程工具准备对应的配置和适配文件，让同一套团队规则能在 Claude Code、Codex、Cursor 和 OpenCode 等环境里复用。",
+      "可以用 `/harness-audit`、`/quality-gate` 等流程检查当前 AI 工具的配置、代码质量和验证结果，而不是只看 AI 说“已经完成”。",
+      "包含 AgentShield 安全扫描工具，用来检查提示词注入、密钥暴露、危险权限、Hook 和 MCP 配置等问题。",
+      "提供会话记录、上下文整理和多代理编排方案，适合文件多、任务跨度长、需要多人审查的项目。"
+    ],
+    "ceiling": [
+      "ECC 的上限不是让模型突然变聪明，而是让团队把反复使用的开发步骤固定下来。规则清楚时，AI 的输出会更一致，也更容易复查。",
+      "仓库组件很多，全部安装会增加上下文和维护负担。官方文档明确建议只选需要的规则和语言包，并警告不要把插件安装和完整手动安装叠加。",
+      "Codex 对 Claude 风格 [[hook|生命周期钩子：在会话开始、调用工具或结束时自动运行的小程序]] 的支持并不完全相同。ECC 在 Codex 里有些能力只能靠 AGENTS.md 和配置文件约束。",
+      "ECC 的 Codex Marketplace 插件路径目前仍受上游加载问题影响。官方 README 把手动同步流程列为更稳妥的 Codex 方案，所以部署页先用 Claude Code 插件演示最短可验证路线。",
+      "安全扫描只能帮助发现风险，不能代替人工审查。涉及生产数据库、密钥、付款或删除操作时，仍要限制权限并检查实际改动。"
+    ],
+    "useCases": [
+      "给团队统一代码审查清单：每次 PR 都让 AI 检查测试、公共接口、README、安全边界和回滚方式，减少不同成员各审各的。",
+      "为某种技术栈选择专项技能，例如只装 TypeScript、React 和测试规则，不把 Java、Go、视频生成等无关内容塞进当前项目。",
+      "运行 AgentShield 检查 AI 工具配置，找出误放在配置文件里的 Token、权限过大的 MCP 服务和可能执行危险命令的 Hook。",
+      "接手旧项目时使用代码库导览、验证循环和工作记录，让 AI 先说明入口、依赖和测试命令，再开始修改。"
+    ],
+    "dailyExamples": [
+      "老板让你接手一个离职同事留下的后台，并要求今天先判断能不能改。你可以让 ECC 的代码库导览流程先列出启动命令、入口文件、数据库连接和现有测试，再让 AI 写一份“只读检查报告”。你交给老板的是风险和工期判断，不是一次未经验证的大改。",
+      "学校小组四个人都在用 AI 写同一个课程项目，代码风格越来越乱。把共同的 React、测试和提交规则放进项目后，每个人提交前都跑同一套质量检查。最后验收时，老师问某个接口为什么这样设计，你们能从统一记录里找到理由。",
+      "公司准备接入一个新的 MCP 服务，但你不确定它会读取哪些文件。先在测试仓库运行 AgentShield 扫描，查看密钥、权限和命令执行报告。确认问题后再决定是否加入正式配置，而不是把生产 Token 直接交给未知服务。",
+      "你同时维护 Python 接口和 TypeScript 前端。切换到后端项目时加载 Python 测试规则，切到前端时加载 React 审查规则。这样 AI 不会在 Python 项目里反复建议前端工具，也不会把两个项目的工作记录混在一起。"
+    ],
+    "setupOverview": [
+      "下面使用 ECC 官方推荐的 Claude Code 插件路径做第一次试用，因为步骤短、容易撤销。Codex 用户可以先理解功能，再按官方 README 的 Codex App + CLI 章节选择手动同步方案。",
+      "电脑需要 Node.js 18 以上版本和已经登录可用的 Claude Code。运行 `node --version`，看到 `v18` 或更高版本再继续。",
+      "ECC 官方警告只能从 `github.com/affaan-m/ECC`、`ecc.tools`、官方 npm 包和插件标识 `ecc@ecc` 安装，不要使用第三方重传包。",
+      "第一次不要同时运行插件安装和 `install.ps1 --profile full`，否则可能出现重复技能和重复 Hook。"
+    ],
+    "steps": [
+      "打开 Windows 开始菜单，搜索 `PowerShell` 并打开。运行 `node --version`。如果提示找不到命令，打开 https://nodejs.org 下载 LTS 版，安装后重新打开 PowerShell。",
+      "启动 Claude Code，进入一个专门用于测试的项目。不要第一次就在公司正式项目里安装。",
+      "在 Claude Code 输入框单独发送 `/plugin marketplace add affaan-m/ECC`，等待 Marketplace 添加完成。",
+      "再单独发送 `/plugin install ecc@ecc`。两条命令不要写在同一条消息里。",
+      "关闭并重新打开 Claude Code，然后新建一个会话。运行 `/harness-audit`，让 ECC 检查当前配置。",
+      "阅读报告里列出的组件和问题。第一次只试代码审查或测试相关技能，不要立刻复制全部语言规则。",
+      "如果决定长期使用，打开 https://github.com/affaan-m/ECC#quick-start ，按你的工具选择唯一一种安装路径。Codex 用户重点阅读 `Codex macOS App + CLI Support`，不要把实验性插件路径当成唯一方案。"
+    ],
+    "success": "重新打开 Claude Code 后，ECC 插件处于已安装状态；运行 `/harness-audit` 能得到当前配置和能力报告；让它检查一个测试改动时能给出具体文件、验证命令和风险，而不是只回复空泛结论。",
+    "next": "先挑一个真实但低风险的任务，例如检查一份 README 或补一个测试。确认流程适合自己后，再逐步加入语言规则和安全扫描。每加一组规则都观察上下文长度和回复质量。",
+    "troubleshooting": [
+      "Marketplace 找不到 ECC：确认输入的是官方仓库 `affaan-m/ECC`，插件标识是 `ecc@ecc`，不要使用旧文章里的其他名称。",
+      "安装后出现重复命令或重复执行：通常是叠加了插件和完整手动安装。按照官方 README 的 `Reset / Uninstall ECC` 章节清理，再只选一种方式安装。",
+      "Node.js 相关 Hook 没运行：在 PowerShell 执行 `where.exe node`，确认 Node 在 PATH 中；使用 nvm 的人还要确保非交互终端能找到 Node。",
+      "Codex 插件能注册但技能加载不完整：这是官方 README 已说明的上游限制。改用仓库里的手动同步流程，并先运行其 `--dry-run` 预览，不要强行重复安装。",
+      "安全扫描报告很多问题时，不要直接使用自动修复处理全部项目。先从密钥暴露、危险命令和过大权限三类高风险项开始人工确认。"
+    ],
+    "screenshots": [],
+    "source": "codex",
+    "discoveredAt": "2026-07-13T00:45:27+09:00"
+  },
+  {
+    "id": "auto-pewdiepie-archdaemon-odysseus",
+    "name": "Odysseus",
+    "repo": "pewdiepie-archdaemon/odysseus",
+    "repoUrl": "https://github.com/pewdiepie-archdaemon/odysseus",
+    "stars": 82571,
+    "language": "Python",
+    "difficulty": "较高",
+    "time": "约 40 到 90 分钟",
+    "audience": "想在自己电脑上搭建 AI 工作台，并把聊天、研究、文档、邮件和日程放在一起的人",
+    "needs": "Windows 10/11、Docker Desktop、WSL2、Git，以及至少一个模型 API 或本地模型服务",
+    "tagline": "一个可以自己部署的 AI 工作台，集成聊天、Agent、研究、文档、邮件、笔记和日历。",
+    "summary": "Odysseus 把多个 AI 工作入口放进同一个网页：聊天、工具型 Agent、深度研究、文档编辑、邮件、笔记、任务和日历。它可以连接云端 API，也能连接本地模型。项目默认分支是更新更快的 `dev`，但官方说明它可能不稳定，所以部署页明确使用更稳妥的 `main` 分支。",
+    "whatItDoes": [
+      "在同一个网页里使用不同模型聊天，并让 Agent 调用文件、命令行、记忆、技能和 [[MCP|模型上下文协议：让 AI 连接外部工具和数据源的一套标准]]。",
+      "提供多步骤研究功能：搜索网页、读取来源并整理报告。最终引用仍要由使用者打开原文核对。",
+      "内置文档编辑器，可处理 Markdown、HTML、CSV 和代码文本，并让 AI 对选中内容提出修改建议。",
+      "通过 IMAP 和 SMTP 接入邮箱，支持邮件分类、线程总结、提醒和回复草稿。",
+      "把笔记、待办、日历和定时 Agent 任务放在一个界面里，并支持 CalDAV 同步。"
+    ],
+    "ceiling": [
+      "它可以成为个人或小团队的统一 AI 工作台，但不是安装后就拥有全部模型。你仍要在 Settings 中配置 API，或自己运行 Ollama 等本地模型服务。",
+      "完全本地运行需要合适的 CPU、内存和显卡。电脑带不动大模型时，可以让 Odysseus 本地保存工作区，同时调用云端模型。",
+      "邮件、文件和 Shell 工具权限很高。官方提醒不要关闭认证、不要把原始模型端口暴露到公网，也不要把私密配置提交到 Git。",
+      "默认 `dev` 分支包含最新变化，也更容易不稳定。日常使用应该固定到 `main` 或明确版本，并在更新前备份数据。",
+      "它把工具集中到一起，但不会自动替你建立可靠流程。邮件自动回复、文件修改和命令执行应该先用草稿或只读模式测试。"
+    ],
+    "useCases": [
+      "把不同模型放在一个界面里对比回答，适合判断哪一个更适合写作、代码解释或长资料总结。",
+      "导入资料后做多来源研究，让系统生成带来源的初稿，再由你打开引用页面核对。",
+      "连接工作邮箱后先做收件箱分类和回复草稿，不让 AI 自动发送，降低误发风险。",
+      "把项目笔记、任务和日历放在同一工作区，用定时 Agent 每天生成待办提醒。",
+      "连接 Windows 上已经运行的 Ollama，通过 `http://host.docker.internal:11434/v1` 使用本地模型。"
+    ],
+    "dailyExamples": [
+      "老板让你明早汇报一个陌生行业。你在 Deep Research 中输入问题和时间范围，让 Odysseus 先读多篇公开资料并生成带来源的提纲。你逐个打开引用，删掉不可靠结论，再把核对后的内容放进汇报，而不是直接提交 AI 的第一稿。",
+      "你每天收到几十封客户邮件，真正需要回复的只有一部分。先让 Odysseus 按“需要今天处理、等待对方、仅供阅读”生成分类和草稿。你在发送前逐封检查姓名、金额和附件，AI 只负责减少整理时间。",
+      "老师要求小组比较三个模型对同一问题的回答。你把问题放进 Compare 功能，隐藏模型名称让组员先按准确性评分，再揭晓模型。最终报告里既有对比结果，也能说明评价标准。",
+      "你在 Windows 上用 Ollama 跑一个小模型，不想把私人日记发送到云端。把 Odysseus 连接到本机 Ollama，只在测试文件夹中导入几篇日记，确认请求确实走本地端点后再扩大使用范围。",
+      "项目经理每天早上都要问团队今天做什么。把待办和日历同步进工作区，设置定时任务生成“今天到期、已经延误、等待他人”的清单。清单只做提醒，不自动改任务状态。"
+    ],
+    "setupOverview": [
+      "下面使用官方推荐的 Docker 路径，并明确克隆较稳定的 `main` 分支。第一次只允许本机通过 `127.0.0.1` 访问。",
+      "Windows 需要 Docker Desktop 和 WSL2。Docker Desktop 至少应分配 4GB 内存；准备运行本地模型时通常需要更多内存和显存。",
+      "还需要 Git for Windows。模型 API、邮箱和搜索服务可以在登录后的 Settings 中再配置，基础启动不必先把密钥写入 `.env`。",
+      "默认认证要保持开启。不要把 `APP_BIND` 改成 `0.0.0.0` 后直接暴露到公网。"
+    ],
+    "steps": [
+      "打开 https://www.docker.com/products/docker-desktop/ ，点击 Windows 下载按钮。运行安装程序，保留 WSL2 相关默认选项。安装后按提示重启电脑。",
+      "重启后打开 Docker Desktop。第一次出现协议页面时阅读并接受，等待左下角或主界面显示 Docker Engine 正在运行。",
+      "打开 https://git-scm.com/download/win ，下载安装 Git for Windows。安装选项保持默认即可。完成后重新打开 PowerShell。",
+      "在 PowerShell 运行 `git --version` 和 `docker version`。两条命令都能显示版本信息后再继续。",
+      "选择一个容易找到的位置，例如文档目录，然后运行 `git clone --branch main https://github.com/pewdiepie-archdaemon/odysseus.git`。这里指定 `main`，避免默认克隆更不稳定的 `dev`。",
+      "运行 `cd odysseus`，再运行 `Copy-Item .env.example .env`。第一次不要向 `.env` 填入真实邮箱密码或生产密钥。",
+      "运行 `docker compose up -d --build`。第一次会下载和构建多个镜像，可能需要十几分钟。不要在进度还在滚动时关闭 Docker Desktop。",
+      "运行 `docker compose ps`。主要服务应显示 `Up` 或 `healthy`。再运行 `docker compose logs odysseus`，找到第一次登录使用的临时管理员密码。不要截图公开这段日志。",
+      "浏览器打开 http://localhost:7000 ，用户名输入 `admin`，密码填日志里的临时密码。登录后立刻进入 `Settings` 修改密码。",
+      "仍在 Settings 中配置你要使用的模型服务。先发送一条普通测试消息，确认模型能回复，再考虑邮箱、本地模型和远程访问。"
+    ],
+    "success": "`docker compose ps` 显示服务正在运行，浏览器能打开 `http://localhost:7000`，你能用日志里的临时密码登录并在 Settings 修改密码；配置模型后发送测试消息能收到回复。",
+    "next": "先新建一份无隐私的测试文档，试用聊天和编辑功能。确认数据保存、模型连接和重启后恢复都正常，再逐个配置邮件、CalDAV 或本地模型。",
+    "troubleshooting": [
+      "`docker` 不是命令：确认 Docker Desktop 已启动，并重新打开 PowerShell。Docker Desktop 仍报错时先检查 Windows 功能里的 WSL2 和虚拟化是否可用。",
+      "构建失败或服务不断重启：运行 `docker compose logs --tail=120 odysseus` 查看最近日志，不要反复重装。常见原因是下载中断、端口占用或 `.env` 写错。",
+      "7000 端口被占用：在 `.env` 把 `APP_PORT=7000` 改成 `APP_PORT=7001`，重新运行 `docker compose up -d --build`，然后打开 `http://localhost:7001`。",
+      "找不到管理员密码：运行 `docker compose logs odysseus`，搜索 `admin` 或 `password`。这段密码只用于首次登录，登录后应立即修改。",
+      "连接 Windows 本机 Ollama 时，Docker 容器里不要填 `localhost:11434`，应按官方文档使用 `http://host.docker.internal:11434/v1`。",
+      "准备让手机或其他电脑访问时，先阅读官方 `docs/setup.md` 的安全部分，保持认证开启，并使用可信局域网、Tailscale 或反向代理，不要直接开放公网端口。"
+    ],
+    "screenshots": [],
+    "source": "codex",
+    "discoveredAt": "2026-07-12T00:41:47+09:00"
+  },
+  {
+    "id": "auto-dietrichgebert-ponytail",
+    "name": "Ponytail",
+    "repo": "DietrichGebert/ponytail",
+    "repoUrl": "https://github.com/DietrichGebert/ponytail",
+    "stars": 81830,
+    "language": "JavaScript",
+    "difficulty": "容易",
+    "time": "约 10 到 15 分钟",
+    "audience": "经常使用 AI 写代码，但不想让它为小功能引入大框架和大量重复代码的人",
+    "needs": "Node.js，以及 Claude Code、Codex、Cursor 等受支持的 AI 编程工具",
+    "tagline": "让 AI 写代码前先检查现成功能、标准库和浏览器原生能力，尽量少写不必要的代码。",
+    "summary": "Ponytail 给 AI 编程工具加上一套决策阶梯：先问功能是否真的需要，再查项目里有没有现成实现，然后看标准库、浏览器原生能力和已安装依赖能不能完成，最后才写最少的必要代码。项目报告的基准测试显示它在特定任务上减少了代码量、Token 和耗时，但这些数字来自项目自己的测试，不能保证在所有模型和仓库里重复出现。",
+    "whatItDoes": [
+      "让 AI 在写代码前按固定顺序检查需求、现有代码、标准库、平台原生功能和已安装依赖，减少重复造轮子。",
+      "提供 `/ponytail-review` 检查当前改动里有没有过度设计，输出可以删除或改用现成功能的地方。",
+      "提供 `/ponytail-audit` 扫描整个仓库，寻找重复封装、无必要抽象和可以被平台能力替代的代码。",
+      "支持 Claude Code、Codex、Copilot CLI、Cursor、Windsurf、Cline、Aider、OpenClaw 等多种工具。",
+      "无论压缩多少代码，都要求保留输入校验、错误处理、安全检查和可访问性，不把“少写代码”理解成代码高尔夫。"
+    ],
+    "ceiling": [
+      "它最适合纠正 AI 的过度实现，例如为了日期选择器安装大型组件库。对本来就必须复杂的业务逻辑，能减少的代码可能很少。",
+      "项目声称平均减少约 54% 代码、22% Token、20% 成本和 27% 时间，这些结果来自指定仓库、模型和任务的项目基准测试，应当视为参考，不是普遍保证。",
+      "它不会替代需求分析。决策阶梯应该在 AI 读懂相关代码和真实数据流之后运行，否则“少写”也可能变成漏写。",
+      "某些推理模型可能花更多思考 Token 执行阶梯，成本不一定下降。项目 README 也明确记录了这种例外。",
+      "插件包含生命周期 Hook。Codex 安装后需要在 `/hooks` 中检查并信任，不能在没看内容的情况下直接放行。"
+    ],
+    "useCases": [
+      "添加日期、颜色或文件选择控件时，先检查 HTML 原生输入是否已经够用，避免多装一个前端库。",
+      "给旧接口做小修复时，阻止 AI 顺手引入工厂、抽象层和无关文件重构。",
+      "提交 PR 前运行 `/ponytail-review`，把新增代码中的重复帮助函数和项目里已有实现找出来。",
+      "维护小型课程项目时，要求 AI 优先用浏览器和语言基础能力，让代码保持在学生能解释的范围内。"
+    ],
+    "dailyExamples": [
+      "老板让你今天给报名页面加一个生日选择框。AI 原本准备安装日期组件、写包装层和样式文件。Ponytail 会先检查浏览器原生能力，发现 `<input type='date'>` 已经满足当前需求。你测试浏览器兼容性后，用更小的改动按时上线。",
+      "同事报了一个登录接口的空值错误，只需要补一处校验。AI 开始建议重构整个认证模块时，Ponytail 会把任务拉回实际范围：找到空值来源、补校验、补测试，不改无关目录。PR 更容易审，也更容易回滚。",
+      "老师让你做一个网页计数器，你只学过 HTML 和 JavaScript。AI 准备新建 React 项目时，决策阶梯会先判断普通按钮和事件监听已经够用。最后的代码更短，你也能在答辩时逐行解释。",
+      "你维护两个页面，它们都需要同样的搜索过滤。AI 想再写一份新函数，Ponytail 先搜索代码库，找到 `utils.js` 里的现成实现。你复用并补一个测试，避免以后修两份相同逻辑。",
+      "PR 已经能工作，但新增了五个只有一次调用的包装函数。运行 `/ponytail-review` 后，它列出每个包装函数的调用位置和可合并方案。你逐项确认，而不是一键删除，最后保留真正提高可读性的两个。"
+    ],
+    "setupOverview": [
+      "下面按 Codex 插件安装写。需要 Codex CLI 或 Codex 桌面应用，并确保 Node.js 在 PATH 中。",
+      "插件会注册两个生命周期 Hook。安装后必须打开 `/hooks` 查看内容并明确是否信任。",
+      "默认模式是 `full`，还可以切换 `lite`、`ultra` 或 `off`。第一次保持默认，不要因为示例数字直接使用最激进模式。",
+      "只从 `DietrichGebert/ponytail` 官方 Marketplace 安装。"
+    ],
+    "steps": [
+      "打开 Windows 开始菜单，搜索并打开 PowerShell。运行 `node --version`，确认能看到版本号。",
+      "在 PowerShell 运行 `codex plugin marketplace add DietrichGebert/ponytail`，等待 Marketplace 添加完成。",
+      "运行 `codex plugin add ponytail@ponytail`。命令完成后关闭并重新打开 Codex 桌面应用；使用 CLI 的人重新运行 `codex`。",
+      "在新会话中输入 `/hooks`。找到 Ponytail 的两个 Hook，先阅读它们会在什么时机运行，再选择信任。",
+      "新建一个专门用于测试的小项目或分支，不要直接拿未提交的正式代码试。",
+      "让 Codex 完成一个小任务，例如“给这个 HTML 页面加日期选择，不安装新依赖”。观察它是否优先使用原生输入。",
+      "运行 `/ponytail-review` 检查当前改动。如果能列出具体文件和可简化位置，说明命令已加载。",
+      "需要暂时停用时输入 `/ponytail off`；要恢复默认模式输入 `/ponytail full`。卸载命令是 `codex plugin remove ponytail`。"
+    ],
+    "success": "重启 Codex 后能在 `/hooks` 看到 Ponytail Hook；`/ponytail-review` 可以分析当前改动；处理简单功能时，Codex 会先复用现有代码或平台原生能力，并继续保留校验和错误处理。",
+    "next": "找一个已经提交过的真实小功能，在新分支上分别让 AI 开启和关闭 Ponytail 完成。比较 `git diff`、测试结果和可读性，不要只比较代码行数。",
+    "troubleshooting": [
+      "`codex plugin` 不是命令：先确认 Codex 已更新到支持插件的版本，并在 PowerShell 运行 `codex --version`。",
+      "安装后没有自动生效：重启 Codex，再打开 `/hooks`。如果 Node 不在非交互环境的 PATH 中，技能可能存在但自动激活 Hook 不会运行。",
+      "命令存在但 AI 仍然写很多代码：先确认当前模式不是 `off`，再用 `/ponytail full`。不要立刻切 `ultra`，先检查任务是否本来就需要复杂实现。",
+      "AI 为了少写代码删掉校验或安全处理：这违反项目规则。回退该改动，并在提示里明确保留信任边界校验、错误处理和可访问性。",
+      "只复制了 Cursor 等工具的规则文件时，可能没有斜杠命令。这类适配方式只提供常驻规则，具体功能取决于对应宿主。"
+    ],
+    "screenshots": [],
+    "source": "codex",
+    "discoveredAt": "2026-07-11T01:49:43+09:00"
+  },
   {
     "id": "auto-openclaw-openclaw",
     "name": "OpenClaw",
     "repo": "openclaw/openclaw",
     "repoUrl": "https://github.com/openclaw/openclaw",
-    "stars": 382483,
+    "stars": 382790,
     "language": "TypeScript",
     "difficulty": "中等",
     "time": "约 30 到 60 分钟",
