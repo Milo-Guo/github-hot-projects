@@ -1,6 +1,75 @@
 // 此文件中的项目由 Codex 核对官方仓库和文档后整理。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-22 20:59 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-22 23:06 JST";
 window.AUTO_PROJECTS = [
+  {
+    "id": "auto-oblien-openship",
+    "name": "Openship",
+    "repo": "oblien/openship",
+    "repoUrl": "https://github.com/oblien/openship",
+    "stars": 6971,
+    "language": "TypeScript",
+    "difficulty": "中等",
+    "time": "约 20 到 45 分钟",
+    "audience": "想把自己写的项目连到一个可视化部署平台，并在 Windows 上先跑起来的人",
+    "needs": "Windows 10/11、PowerShell、Node.js、一个 GitHub 仓库；真正上线时还需要你自己的 Linux 服务器或 Openship Cloud",
+    "tagline": "把仓库连到一个能自托管的部署平台，先预览，再发布。",
+    "summary": "Openship 把代码仓库、[[CI/CD|持续集成/持续部署：代码一推送就自动构建、测试并发布]]、预览环境、域名、日志和回滚放在同一个控制台里。Windows 上先把本机平台跑起来，再把 GitHub 仓库连进去，就能少折腾流水线和 YAML。",
+    "whatItDoes": [
+      "把一个代码仓库连成可部署项目，自动识别技术栈并生成构建与发布流程。",
+      "提供桌面应用、Web 控制台和 CLI 三种入口，适合本机操作、远程协作和脚本化执行。",
+      "支持预览环境、staging/生产流程和回滚，适合先给客户看预览，再正式发布。",
+      "把数据库、域名、SSL、CDN、邮件和备份放在一处管理，减少到处切配置的工作。",
+      "可以对接你自己拥有的 Linux 服务器，也能用 Openship Cloud。"
+    ],
+    "ceiling": [
+      "它能减少部署流程里的重复劳动，但前提是你已经有可用的仓库和目标服务器；它不会替你凭空创建业务功能。",
+      "Windows 上 `openship up` 的后台常驻只是尽力而为，官方更建议用 `--foreground` 或桌面应用来获得稳定体验。",
+      "真正上线时仍然要处理你自己的域名、环境变量、权限和服务器安全；它负责流程，不负责替你判断这些配置是否安全。",
+      "如果你没有自己的 Linux 服务器，也没有 Openship Cloud 账号，就只能先在本机看控制台，不能完成真正的远程发布。",
+      "它更适合标准的 Web 或服务类项目；纯离线脚本、一次性小工具或不需要发布的本地程序，用它会显得过重。"
+    ],
+    "useCases": [
+      "老板临时要看一个新功能的演示。你把 GitHub 仓库连进 Openship，先生成 preview URL，让产品和设计在浏览器里看效果，不用来回发压缩包。",
+      "同事把 staging 和 production 混在一起了。你用 Openship 分开部署环境，先在 staging 验证日志和回滚，再把同一份代码发布到 production。",
+      "老师要求课程项目能在网页上打开。你把前端和后端仓库连起来，让 Openship 自动构建并给出一个可访问地址，交作业时只发链接。",
+      "你自己做作品集或小店页面。改完 `README` 或环境变量后，用控制台看构建日志和发布结果，确认新版本上线，而不是猜测有没有成功。",
+      "同事凌晨报修，问刚才那次发布是不是把服务打挂了。你先打开部署记录和回滚按钮，看上一次发布时间、日志和状态，再决定是否回退。"
+    ],
+    "dailyExamples": [
+      "老板周三下午说，明天要给客户看一个新着陆页。你手上的原材料是 GitHub 仓库、`.env.example` 和一台已经准备好的 Linux 服务器。你先在 Windows 的 PowerShell 里装好 Openship，跑起本机控制台，再用 `openship init` 把仓库链接到项目，最后执行 `openship deploy`。如果 dashboard 里出现新的部署记录和可访问 URL，说明这次发布链路通了。",
+      "老师让你们小组把课程项目交成一个能在线打开的网页。原材料是前端仓库、后端仓库和课程要求文档。你先用 `openship up --foreground` 把本机控制台跑起来，在浏览器里创建项目，然后把两个仓库分别链接进去。部署结束后，浏览器能打开课堂演示地址，组员也能从 dashboard 里看到构建日志，这就能交作业。",
+      "同事在群里说 production 刚发完就报错。你打开原始材料里的部署日志、最近一次提交和回滚按钮，不先猜原因。流程是先在 dashboard 看失败步骤，再把同一版本回退到上一个可用发布。回滚后页面重新返回正常状态，日志里不再重复报同一个错误，这时你再把排查结果发回群里。",
+      "你自己做作品集网站，原材料只有一个 GitHub 仓库和一张准备替换的首页图。你在 Windows 上先装好 Node.js 和 Openship，再把仓库链接进项目，修改完环境变量后重新部署。成功时，浏览器能打开新域名，首页图片变成新的版本，dashboard 里也能看到最新部署时间。"
+    ],
+    "setupOverview": [
+      "下面先按 Windows 10/11 的 CLI 路径写，原因是官方文档给了完整命令和排错页，最适合先跑通一遍。你如果不想装 Node，也可以后面改用官方桌面应用。",
+      "Windows 只要准备好 PowerShell 和 Node.js，就能先把本机平台跑起来；真正把仓库发布到线上时，再补一台你自己的 Linux 服务器或 Openship Cloud 账号。",
+      "第一次建议用 `--foreground`，这样窗口不关时一直看得到日志，出问题也更容易判断是端口、权限还是网络配置。"
+    ],
+    "steps": [
+      "打开 https://nodejs.org/en/download ，下载 Windows 的 LTS 版安装包。双击 `.msi` 一路点 `Next`、`Install`、`Finish`。安装后打开 PowerShell，运行 `node -v` 和 `npm -v`，看到版本号才继续。",
+      "在同一个 PowerShell 窗口运行 `npm i -g openship`。成功标志是命令结束时没有红色错误。随后运行 `openship --version`，能看到版本号说明 CLI 已经装好。",
+      "运行 `openship up --foreground`。成功标志是终端显示 API 在 `:4000`、dashboard 在 `:3001`，窗口保持运行状态。如果提示端口被占用，先关掉另一个 Openship 窗口，再重试。",
+      "打开浏览器访问 `http://localhost:3001`，或者直接运行 `openship open`。成功标志是你能看到 Openship 的控制台页面，而不是空白页或 404。",
+      "如果你要发布到自己的服务器，先在 dashboard 的 Settings 里创建 Personal Access Token，再回到 PowerShell 运行 `openship login`，把 token 粘贴进去。成功标志是 `openship login` 完成后没有再要求输入 token。",
+      "进入你自己的项目文件夹，比如 `cd C:\\Users\\你的名字\\Desktop\\demo`，然后运行 `openship init`。成功标志是当前目录下出现 `.openship/project.json`，说明这个文件夹已经和项目绑定。",
+      "接着运行 `openship deploy`。成功标志是终端出现构建和发布进度，dashboard 里也能看到一条新的部署记录；如果你已经接了服务器，页面上会出现可打开的地址。",
+      "第一次跑通后，再试一次 `openship status`。成功标志是状态显示 healthy 或正常，没有报认证错误或连接错误。"
+    ],
+    "success": "PowerShell 中 `openship up --foreground` 能把 API 和 dashboard 跑起来；浏览器能打开 `http://localhost:3001`；`openship init` 会生成 `.openship/project.json`；`openship deploy` 能在 dashboard 里留下新的部署记录。",
+    "next": "先拿一个不重要的测试仓库跑完整流程，不要一开始就用正式项目。确认本机控制台、token 登录和部署记录都正常后，再接你真正要上线的仓库和域名。",
+    "troubleshooting": [
+      "`node` 或 `npm` 不是命令：先关掉所有 PowerShell，再重新打开。如果还是不行，回到 nodejs.org 重新安装 LTS 版。",
+      "`openship up --foreground` 一启动就退出：先运行 `openship doctor` 看配置，再检查 4000 或 3001 端口是不是被别的软件占了。",
+      "浏览器打不开 `http://localhost:3001`：确认上一步的终端还在运行，不要把 PowerShell 窗口关掉；如果你用的是后台模式，先改成 `--foreground` 重新试。",
+      "`openship deploy` 提示需要登录：打开 dashboard 的 Settings → Personal Access Tokens，新建一个 token，再运行 `openship login` 粘贴进去。",
+      "发布后没有看到新 URL：先看 dashboard 里的 deployment 记录是不是失败，再点开日志。若是环境变量缺失，先补 `.env` 或项目设置，不要直接反复重试。",
+      "你想用 Windows 本机直接当生产环境时，不要把默认端口暴露到公网。官方文档更推荐本机控制台配合你自己的 Linux 服务器或 Openship Cloud。"
+    ],
+    "screenshots": [],
+    "source": "codex",
+    "discoveredAt": "2026-07-22T23:06:40+09:00"
+  },
   {
     "id": "auto-affaan-m-ecc",
     "name": "ECC",
