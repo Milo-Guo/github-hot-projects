@@ -1,5 +1,5 @@
 // 此文件中的项目由 Codex 核对官方仓库和文档后整理。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-13 21:30 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-22 20:59 JST";
 window.AUTO_PROJECTS = [
   {
     "id": "auto-affaan-m-ecc",
@@ -279,5 +279,77 @@ window.AUTO_PROJECTS = [
     "screenshots": [],
     "source": "codex",
     "discoveredAt": "2026-07-11T00:20:44+09:00"
+  },
+  {
+    "id": "auto-n8n-io-n8n",
+    "name": "n8n",
+    "repo": "n8n-io/n8n",
+    "repoUrl": "https://github.com/n8n-io/n8n",
+    "stars": 197438,
+    "language": "TypeScript",
+    "difficulty": "中等",
+    "time": "约 20 到 40 分钟",
+    "audience": "想把表单、邮件、表格和 API 流程自动化的人",
+    "needs": "Windows 10/11、Docker Desktop、浏览器",
+    "tagline": "把重复的邮件、表单、表格和 API 流程串成可视化自动化。",
+    "summary": "n8n 是一个可自托管的工作流自动化平台。它能把触发器、条件、请求、表格、邮件和 AI 步骤连成可视化流程，也能插入代码来处理复杂逻辑。适合做重复通知、数据同步、报表汇总和半自动审批。",
+    "whatItDoes": [
+      "把邮件、表单、HTTP 请求、数据库和聊天工具连成一条可视化的 [[workflow|工作流：把一串重复动作按顺序连起来的自动化流程]]。每一步就是一个节点，流程图一眼能看出数据怎么走。",
+      "有 [[trigger|触发器：在定时、Webhook 或新事件到来时自动启动流程的节点]]，也有条件分支、等待、重试和人工确认，适合多步处理，不只是单次执行。",
+      "可以把自定义 JavaScript、Python 和 npm packages 插进流程，复杂逻辑不用硬塞进一个超长节点。",
+      "既能 self-host，也能云端使用。官方 README 说它有 1500+ integrations 和大量 templates，方便接上现成工具，而不是从零造接口。"
+    ],
+    "ceiling": [
+      "它能把重复流程自动化，但前提是你先把输入格式、失败分支和权限边界定清楚；流程模糊只会把错误复制得更快。",
+      "很适合把“收到事件后该做什么”标准化，比如收集表单、同步表格、发通知、走审批；但跨系统权限、限流和重试还是要自己维护。",
+      "接入外部服务时，[[credential|凭据：连接 Gmail、Slack、数据库这类服务时要填的登录信息或 API Key]] 需要单独配置和保管，不能直接写进公开页面。",
+      "它可以生成草稿、摘要和分类建议，但涉及删数据、转账、正式发信这类动作，最好保留人工确认。"
+    ],
+    "useCases": [
+      "老板让你把 Gmail 里的客户咨询整理成表，再通知 Slack。n8n 可以读取邮件、筛关键词、写入表格、最后发一条摘要消息。",
+      "老师布置报名统计。你把表单提交接进 n8n，让它自动去重、写名单、再给班长发完成通知。",
+      "同事每天发日报邮件。你可以让 n8n 把正文汇总成一页记录，避免手工复制粘贴。",
+      "团队有重复的工单流转。n8n 可以先把问题放进 GitHub Issues 或其他工单系统，再把状态变化同步给相关人。",
+      "你想让 AI 先生成草稿再人工确认。n8n 可以把模型输出接到后续审批步骤里，先看结果再决定要不要发送。"
+    ],
+    "dailyExamples": [
+      "老板临时说今天下班前要看一份“本周客户咨询汇总”。原材料是 Gmail 收件箱里的邮件。你让 n8n 定时读取新邮件，按主题词筛出售前问题，写进 Google Sheets，再把结果发到 Slack。最后你打开表格核对新增行数和摘要内容，确认没有漏单。",
+      "老师让你统计社团报名，原材料是一堆表单提交。你把提交入口接到 n8n，流程先检查学号是否重复，再把姓名、班级和联系方式写进名单表。交作业时，你能直接展示表格和重复项处理结果，而不是手抄一长串报名信息。",
+      "同事报障时发来两封邮件和一张截图链接。你让 n8n 先把邮件正文整理成工单草稿，再创建一个 GitHub Issue 并抄送给负责人。你检查 Issue 里的标题、描述和附件链接都对了，再让同事继续跟进。",
+      "你自己在整理家庭资料，下载目录里老是堆满发票和合同。你把文件先丢到一个固定文件夹，再让 n8n 按文件名和日期生成清单，最后把整理结果同步到表格。你只要核对清单里有没有漏掉今年的文件，就知道流程有没有跑对。"
+    ],
+    "notFor": "只想一键解决所有业务流程，完全不想检查步骤、权限和失败分支的人。",
+    "terms": [
+      ["workflow", "工作流：把一串重复动作按顺序连起来的自动化流程。"],
+      ["trigger", "触发器：在定时、Webhook 或新事件到来时自动启动流程的节点。"],
+      ["node", "节点：工作流里的一个步骤模块，用来读数据、判断、改写或发送。"],
+      ["credential", "凭据：连接外部服务时要填的登录信息或 API Key。"]
+    ],
+    "setupOverview": [
+      "Windows 先安装 Docker Desktop，并确保 Docker Engine 正在运行。",
+      "准备一个浏览器，用来打开 n8n 的本地编辑器页面。",
+      "第一次先用本机端口 `5678`，不要先配公网域名或反向代理。"
+    ],
+    "steps": [
+      "打开 https://www.docker.com/products/docker-desktop/ ，下载 Windows 版 Docker Desktop 并安装。安装时保持默认选项即可；成功标志是开始菜单里能打开 Docker Desktop。",
+      "启动 Docker Desktop，等待界面显示正在运行。成功标志是 Docker 图标正常，没有报错提示。如果一直起不来，先重启电脑再看一次。",
+      "打开 PowerShell，运行 `docker --version`，确认命令能返回版本号。然后运行 `docker volume create n8n_data`。成功标志是终端输出卷名 `n8n_data`。",
+      "在同一个 PowerShell 窗口运行 `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`。成功标志是终端开始持续输出日志，没有立刻报错退出。",
+      "打开浏览器访问 `http://localhost:5678`。按页面提示完成第一次 owner account 设置；官方文档说明首次设置时要创建 owner account，密码至少 8 位。成功标志是你能进入 n8n 编辑器首页。",
+      "在编辑器里新建一个最简单的 workflow，先只放一个手动触发节点。成功标志是点 `Execute workflow` 后能看到一次成功执行记录。"
+    ],
+    "success": "浏览器能打开 `http://localhost:5678`，并完成第一次 owner account 设置；新建一个简单 workflow 后能成功执行一次，说明 n8n 已经跑起来。",
+    "next": "先做一个最小流程：手动触发后输出一行文本。确认能保存、能执行、重启 Docker 后还能打开，再去接 Gmail、Slack 或表格。",
+    "troubleshooting": [
+      "`docker` 不是命令：通常是 Docker Desktop 没启动或没装好。先从开始菜单打开 Docker Desktop，再重新开 PowerShell 检查。",
+      "`http://localhost:5678` 打不开：先确认上一步的容器还在运行；如果 5678 被占用，先停止旧容器，再换一个空闲端口重试。",
+      "首次设置卡住：换一个浏览器或开无痕窗口再试，先不要同时装浏览器插件。",
+      "连接 Gmail、Slack、数据库失败：通常是 `credential` 没配好，或者账号没授权。先回到 Credentials 页面重新授权，再检查目标服务本身有没有权限限制。"
+    ],
+    "screenshots": [],
+    "source": "codex",
+    "lastCheckedAt": "2026-07-22T20:59:08+09:00",
+    "maintenanceNote": "",
+    "discoveredAt": "2026-07-22T20:59:08+09:00"
   }
 ];
