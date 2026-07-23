@@ -1,5 +1,5 @@
 // 此文件中的项目由 Codex 核对官方仓库和文档后整理。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-22 23:06 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-07-23 00:05 JST";
 window.AUTO_PROJECTS = [
   {
     "id": "auto-oblien-openship",
@@ -420,5 +420,71 @@ window.AUTO_PROJECTS = [
     "lastCheckedAt": "2026-07-22T20:59:08+09:00",
     "maintenanceNote": "",
     "discoveredAt": "2026-07-22T20:59:08+09:00"
+  },
+  {
+    "id": "auto-alibaba-open-code-review",
+    "name": "Open Code Review",
+    "repo": "alibaba/open-code-review",
+    "repoUrl": "https://github.com/alibaba/open-code-review",
+    "stars": 11194,
+    "language": "Go",
+    "difficulty": "中等",
+    "time": "约 20 到 40 分钟",
+    "audience": "经常要看 PR、补测试或接手陌生仓库的开发者",
+    "needs": "Windows 10/11、PowerShell 5.1+ 或 7+、Git for Windows（Git >= 2.41）、一个支持 tool calling 的 LLM 账号或 API Key",
+    "tagline": "把 Git 变更交给一个会看上下文、会记会话的代码审查 CLI。",
+    "summary": "Open Code Review 把 Git 的 [[diff|改动对比：只看新增、删除和修改的部分]]、文件上下文和可配置的 [[LLM|大语言模型：根据上下文生成审查建议的模型]] 合在一起。先用 `ocr config provider` 和 `ocr config model` 配好模型，再对分支、单个提交或工作区做审查，就能得到带文件名和行号的意见；Windows 上也可以直接跑官方 `install.ps1`。",
+    "whatItDoes": [
+      "它会读取 `git` 变更，把工作区、分支区间、单个提交或指定目录交给审查流程，不只看表面的 `diff`。",
+      "它能在审查时带上相关上下文，所以更容易发现漏测、接口变化、配置错误和回归风险，而不是只给一句“这里要改”。",
+      "它支持 `ocr config provider` 和 `ocr config model`，可以先选内置 provider，再配一个你已经能用的模型。",
+      "它的输出会尽量落到具体文件和行号，方便你直接回源码核对，而不是靠一段笼统总结猜问题在哪。"
+    ],
+    "ceiling": [
+      "它更像一个审查助手，不会替你决定是否合并；最后还是要人看代码、跑测试、确认业务背景。",
+      "审查质量很依赖 provider、model 和 [[tool calling|工具调用：模型在需要时可以要求程序读文件、查上下文]]。如果模型本身不支持这些能力，结果会明显变弱。",
+      "没有完整 Git 历史时可以用全文件扫描，但它只能看你指定的目录，不会自动补上团队约定和隐藏需求。",
+      "它适合找明显问题和回归风险，不保证把所有缺陷都抓全。"
+    ],
+    "useCases": [
+      "同事下午把一个 PR 丢给你，要求今晚合并。你手上有 `main` 分支、功能分支和测试日志，先跑 `ocr review --from main --to feature-branch`，让它把文件和行号排出来，再按清单回看源码。",
+      "老板只给了一个提交号，说要确认这次修复有没有把旧接口改坏。你在仓库里执行 `ocr review --commit abc123`，再打开它指出的 `src/api.ts` 和 `tests/api.test.ts`，看是否需要补测试。",
+      "老师让课程小组在提交前做互审，但你们改动混在一起。你直接在项目根目录跑 `ocr review`，让它一起看暂存区、未暂存区和新文件，先把说明不清、测试缺失和 README 漏改的地方列出来。",
+      "你接手一个两年没动过的旧仓库，`src/auth` 里全是登录相关代码，但提交历史很乱。你先用 `ocr scan --path src/auth` 做整目录审查，再决定要不要重构认证逻辑。"
+    ],
+    "dailyExamples": [
+      "产品经理周一早上催你合并一个登录修复。你手上只有 `main` 分支、一个 `feature/login-fix` 分支和刚跑完的测试结果。你在 PowerShell 里切到仓库根目录后执行 `ocr review --from main --to feature/login-fix`。如果终端里出现带文件名和行号的意见，比如空值判断缺失、错误文案没改、测试没覆盖，你就知道先改哪几个文件，再重新跑一遍审查确认问题消失。",
+      "同事把一个单独提交 `abc123` 发到群里，让你判断这次改动会不会破坏旧接口。你把提交号贴进 `ocr review --commit abc123`，再打开输出里提到的 `src/api.ts` 和 `tests/api.test.ts`。如果审查结果明确指出返回值结构变了但测试没同步，你就先补测试再让同事继续合并。",
+      "老师要求小组在交作业前先做代码互审。你们把三个人当天的 `git add` 变更留在同一个工作区里，运行 `ocr review`。它会把暂存区、未暂存区和新文件一起看完，列出哪一段说明不清楚、哪一段需要补注释、哪一段 README 没更新。你把这些意见逐条改掉后再截图提交，老师一眼就能看出你们真的审过。",
+      "你接手一个两年没更新的旧仓库，里面没有完整提交历史，但 `src/auth` 目录全是登录相关代码。你直接跑 `ocr scan --path src/auth`，让它逐个文件看。输出里如果把过时的配置写法、硬编码路径和潜在 bug 列出来，你就先处理最危险的部分，再决定要不要重构整个认证模块。"
+    ],
+    "setupOverview": [
+      "先准备 Git for Windows，因为官方 README 明确要求 Git >= 2.41；没有 Git，后面的 diff 和仓库操作都跑不起来。",
+      "Windows 上用 PowerShell 5.1 或 7 都可以，第一次建议先用 PowerShell 自带窗口，不要先加复杂代理或脚本包装。",
+      "如果你已经有一个可用的 LLM 账号或 API Key，先准备好；后面 `ocr config provider` 和 `ocr config model` 会用到。"
+    ],
+    "steps": [
+      "打开 https://git-scm.com/download/win。页面会跳到 Git for Windows 下载页，点击 `Download for Windows`，然后运行下载好的安装程序。一路保持默认选项，装完后打开 PowerShell，输入 `git --version`。看到 `git version 2.41` 以上再继续。",
+      "打开 https://github.com/alibaba/open-code-review。页面里找到 README，确认仓库名就是 `alibaba/open-code-review`，然后看 `Installation` 和 `Quick Start` 小节，别从转载文章里抄安装命令。",
+      "打开 PowerShell，在项目之外也可以先检查脚本。输入 `irm https://raw.githubusercontent.com/alibaba/open-code-review/main/install.ps1 -OutFile install.ps1`，再输入 `notepad install.ps1`。成功标志是你能看到脚本开头写着 Windows 安装说明、默认安装目录和 `PowerShell 5.1+` 要求。",
+      "关闭记事本后，在同一个 PowerShell 窗口运行 `.\install.ps1`。成功标志是终端打印 `installed ocr v1.7.15 -> ...\\ocr.exe`。脚本默认会把程序装到 `%LOCALAPPDATA%\\Programs\\ocr`，如果提示不在 PATH 里，先开一个新的 PowerShell 再试 `ocr --version`。",
+      "运行 `ocr config provider`，在交互界面里选一个你已经有 Key 的 provider。接着运行 `ocr config model`，选一个支持 tool calling 的模型。成功标志是两个命令都能保存配置，没有再报认证错误。",
+      "进入你要审查的仓库目录，例如 `cd C:\\Users\\你的名字\\Desktop\\demo`。如果要看分支差异，就运行 `ocr review --from main --to your-branch`；如果只是审当前工作区，就直接运行 `ocr review`。",
+      "第一次审查结束后，再运行 `ocr session list` 看会话是否被记录。成功标志是你能看到刚才那次审查的 session，后面如果中断了，还可以按官方 README 的 `--resume` 方式接着看。"
+    ],
+    "success": "PowerShell 先打印 `installed ocr v1.7.15 -> ...\\ocr.exe`，然后 `ocr --version` 能显示版本号；`ocr config provider` 和 `ocr config model` 都能完成；在仓库目录里运行 `ocr review` 后，终端能输出带文件名和行号的审查意见，`ocr session list` 里也能看到对应会话。",
+    "next": "先拿一个不重要的分支试 `ocr review --from main --to your-branch`，确认它给出的文件和行号能对应到真实代码，再接正式 PR 流程。审查结果不对时，优先换 provider 或模型，不要先怀疑整个仓库都不能用。",
+    "troubleshooting": [
+      "`git` 不是命令：先确认 Git for Windows 已安装，然后关掉所有 PowerShell 窗口重新打开，再跑一次 `git --version`。",
+      "`ocr` 不是命令：先看脚本有没有打印安装成功信息；如果有，通常是 PATH 没刷新，打开一个新的 PowerShell，或者直接运行 `%LOCALAPPDATA%\\Programs\\ocr\\ocr.exe --version`。",
+      "安装脚本提示下载失败或 checksum failed：先检查网络和代理，再重新运行 `.\install.ps1`。不要手动改脚本里的下载地址。",
+      "配置完 provider 和 model 还是不能审查：大概率是你选的模型不支持 tool calling，或者 provider 的 Key 不可用。按官方 README 重新选一个能正常调用的模型，再试一次。",
+      "审查结果太少或什么都没说：先跑 `git status` 看当前到底有没有改动；如果你要审的是整个目录，不要只盯着单个提交，改用 `ocr scan --path ...` 或明确的 `--from`、`--to` 范围。"
+    ],
+    "screenshots": [],
+    "source": "codex",
+    "lastCheckedAt": "2026-07-23T00:05:45+09:00",
+    "maintenanceNote": "",
+    "discoveredAt": "2026-07-23T00:05:45+09:00"
   }
 ];
