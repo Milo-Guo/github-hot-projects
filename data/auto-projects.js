@@ -1,5 +1,5 @@
 // 此文件中的项目由 Codex 核对官方仓库和文档后整理。手工精选项目不放在这里。
-window.AUTO_PROJECTS_UPDATED_AT = "2026-07-23 00:05 JST";
+window.AUTO_PROJECTS_UPDATED_AT = "2026-09-10 11:50 CST";
 window.AUTO_PROJECTS = [
   {
     "id": "auto-oblien-openship",
@@ -486,5 +486,71 @@ window.AUTO_PROJECTS = [
     "lastCheckedAt": "2026-07-23T00:05:45+09:00",
     "maintenanceNote": "",
     "discoveredAt": "2026-07-23T00:05:45+09:00"
+  },
+  {
+    "id": "auto-crmne-fastpotify",
+    "name": "Fastpotify",
+    "repo": "crmne/fastpotify",
+    "repoUrl": "https://github.com/crmne/fastpotify",
+    "stars": 3728,
+    "language": "Rust",
+    "difficulty": "简单",
+    "time": "约 10 到 20 分钟",
+    "audience": "想在 Windows 上用更轻、更快的 Spotify 桌面客户端管理音乐库和设备的人",
+    "needs": "Windows 10/11、Spotify 账号、浏览器和网络；如果要在本机播放音乐，必须是 Spotify Premium",
+    "tagline": "一个启动快、占用低，还能控制 Spotify Connect 设备的原生客户端。",
+    "summary": "Fastpotify 是用 Rust 编写的 Spotify 桌面客户端，不带浏览器引擎，官方给出的典型内存占用是 100–250 MB。它能浏览音乐库、搜索和编辑播放列表，也能把电脑变成 [[Spotify Connect|让同一账号在手机、电脑和音箱之间切换播放设备的功能]] 设备；本机播放支持无缝衔接和最高 320 kbps。",
+    "whatItDoes": [
+      "浏览播放列表、Liked Songs、专辑、艺术家、播客和已保存单集，并在不同类型之间统一搜索。",
+      "在电脑上直接播放，支持无缝衔接、最高 320 kbps、音量标准化和磁盘音频缓存。",
+      "从设备选择器把播放切到手机、音箱或另一台电脑，并继续控制暂停、跳转、音量、随机和循环。",
+      "创建、重命名、描述和整理自己的播放列表，也能通过右键菜单或拖放把歌曲加入列表。",
+      "提供系统托盘、媒体键、键盘快捷键、Winamp 迷你播放器和 MilkDrop 可视化效果。"
+    ],
+    "ceiling": [
+      "Spotify 免费账户可以登录、浏览和搜索，但不能通过 Fastpotify 在这台电脑或其他设备上播放；本机播放明确要求 Premium。",
+      "它是独立开源项目，不是 Spotify 官方客户端；能使用哪些目录、接口和播放权限仍受 Spotify 账号与服务限制。",
+      "关闭主窗口后默认仍在系统托盘继续播放，真正退出要用托盘菜单或 `Ctrl+Q`，也可以在 Settings 里改成关闭窗口即退出。",
+      "生产界面目前仍以英文为主；仓库虽然已有中文翻译试点，但官方说明这些翻译尚未用于正式界面。"
+    ],
+    "useCases": [
+      "你在旧笔记本上一边开浏览器查资料、一边听歌，官方 Spotify 桌面客户端占用偏高。安装 Fastpotify 后登录同一账号，打开任务管理器对比内存，并确认搜索、播放和切歌都正常；如果占用稳定在官方给出的典型范围附近，就能把更多内存留给浏览器。",
+      "同事在办公室音箱上播放团队歌单，你想在电脑上找歌但不想抢走播放设备。打开设备选择器，选中那台 Spotify Connect 音箱，再从搜索结果把歌曲加入队列；音箱继续出声，电脑窗口里能看到当前设备和队列顺序。",
+      "老师让你为活动整理一份按出场顺序播放的歌单。你把歌曲从搜索结果拖进自己的播放列表，在列表里调整顺序，再从头播放检查；最终可检查的结果是列表顺序与节目单一致，而不是只收藏了一堆歌曲。",
+      "你在手机上收到朋友发来的 Spotify 专辑链接，想回到电脑继续听。Windows 默认应用设为 Fastpotify 后打开链接，程序会启动或切到已有窗口，并直接打开对应专辑；地址栏内容与客户端页面一致就说明协议关联正常。"
+    ],
+    "dailyExamples": [
+      "老板让你在前台旧电脑上准备一份一整天循环的背景音乐。原材料是 Spotify Premium 账号、一个共享播放列表和配置不高的 Windows 电脑。你安装 Fastpotify，登录后打开列表并启用循环，再用任务管理器看内存占用。窗口关闭到托盘后音乐仍持续、列表能正常循环，就是可检查的完成标志。",
+      "同事把会议室音箱接成 Spotify Connect 设备，又把待播歌曲链接发到群里。你在 Fastpotify 的设备选择器里选中音箱，逐个打开链接并加入队列。最终音箱名称显示为当前设备，队列里的顺序与群消息一致，而且声音没有切回电脑。",
+      "老师发来节目单，要求你按 12 个节目整理暖场歌。你手上的材料是节目标题、歌曲链接和规定时长。你在 Fastpotify 新建播放列表，把搜索到的歌曲拖进去并按节目顺序重排，再逐首确认标题和时长；列表数量、顺序和节目单完全对应才算完成。",
+      "你晚上在手机上收藏了几张专辑，第二天想在电脑上继续整理。登录同一账号后进入 Library，打开 saved albums，再把常听内容固定和排序。重启 Fastpotify 后这些内容还能在侧栏找到，说明本地排列和账号音乐库都正常加载。"
+    ],
+    "setupOverview": [
+      "Windows 小白优先使用官方 Releases 提供的 `setup.exe`，不需要安装 Rust、Visual Studio 或管理员权限。",
+      "绝大多数 Intel 或 AMD 电脑选择 `x86_64`；只有 Windows on ARM 设备才选择 `aarch64`。",
+      "首次登录在 Spotify 官方网页完成，Fastpotify 不接触你的密码；授权信息会保存到 Windows Credential Manager。"
+    ],
+    "steps": [
+      "打开 `设置 → 系统 → 系统信息`，查看 `系统类型`。显示 x64 处理器就选 `x86_64`；显示 ARM64 就选 `aarch64`。成功标志是你已经确认架构，不再靠猜下载哪个文件。",
+      "打开 https://fastpotify.rocks/download/ ，找到 `Windows`。普通 Intel/AMD 电脑点击 `fastpotify-v0.7.1-x86_64-pc-windows-msvc-setup.exe`；ARM 电脑点击对应的 `aarch64` 安装包。成功标志是浏览器下载到约 10 MB 的 `.exe` 文件。",
+      "双击安装包。若 Windows SmartScreen 提示未知发布者，先确认文件来自官方 GitHub Release，再点 `More info`，然后点 `Run anyway`。安装不需要管理员权限；成功标志是开始菜单出现 `Fastpotify`。",
+      "从开始菜单打开 Fastpotify，点击 `Sign in with Spotify`。浏览器会进入 Spotify 的授权页面，核对账号后允许访问。成功标志是回到 Fastpotify 后能看到自己的 Library，而不是再次出现登录按钮。",
+      "如果你是 Premium 用户，第一次在本机播放时打开设备菜单，选择 `Set up playback here`，再按浏览器提示完成一次独立播放授权。成功标志是设备列表出现这台电脑，点一首歌后进度条开始移动并有声音。",
+      "按 `Ctrl+/` 或 `?` 打开快捷键表，再按 `Ctrl+M` 测试 Winamp 迷你播放器。最后关闭主窗口，检查系统托盘仍有 Fastpotify 图标；要完全退出，右键托盘图标选择退出或按 `Ctrl+Q`。"
+    ],
+    "success": "开始菜单能启动 Fastpotify；登录后能看到自己的 Spotify 音乐库和搜索结果。Premium 用户完成 `Set up playback here` 后，设备列表能看到本机，歌曲进度条移动且有声音；免费账户能浏览和搜索，但本机不能播放属于正常边界。",
+    "next": "先用一个不重要的播放列表测试搜索、加入队列、设备切换和重启恢复。确认这些都正常后，再把它设为 Windows 的 `spotify:` 链接默认应用；如果仍保留官方客户端，可到 `Settings → Apps → Default apps` 随时切回。",
+    "troubleshooting": [
+      "安装包打不开：先确认下载页是 `fastpotify.rocks/download/`，文件名包含正确的 `x86_64` 或 `aarch64`；SmartScreen 出现时按官方说明选择 `More info → Run anyway`。",
+      "登录后看不到音乐库：关闭重复打开的授权页，回到 Fastpotify 重试 `Sign in with Spotify`；确认浏览器登录的是你实际使用的 Spotify 账号。",
+      "能浏览但不能在电脑上播放：先确认账号是 Spotify Premium，再从设备菜单运行 `Set up playback here` 完成第二次授权。免费账户不能本机播放不是安装故障。",
+      "关掉窗口后音乐还在响：程序默认缩到系统托盘。右键托盘图标退出，或按 `Ctrl+Q`；以后可以在 Settings 里把关闭按钮改成直接退出。",
+      "找不到音箱或其他设备：确认电脑和接收设备在同一网络，接收端支持 Spotify Connect 且已在线；设备列表第一次刷新可能为空，稍等后再打开一次。"
+    ],
+    "screenshots": [],
+    "source": "codex",
+    "lastCheckedAt": "2026-09-10T11:50:16+08:00",
+    "maintenanceNote": "",
+    "discoveredAt": "2026-09-10T11:50:16+08:00"
   }
 ];
